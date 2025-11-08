@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - MBOA PLACE</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#006B50',
+                        secondary: '#FF7A00',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#FDFBF7]">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="home.html" class="flex items-center gap-2 text-primary">
+                        <span class="material-symbols-outlined text-3xl">hub</span>
+                        <span class="text-xl sm:text-2xl font-bold">MBOA PLACE</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="home.html" class="text-gray-700 hover:text-primary transition-colors">Accueil</a>
+                    <a href="listings.html" class="text-gray-700 hover:text-primary transition-colors">Annonces</a>
+                    <a href="messaging.html" class="text-gray-700 hover:text-primary transition-colors">Messages</a>
+                    <a href="dashboard.html" class="text-gray-700 hover:text-primary transition-colors">Tableau de bord</a>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <a href="publish-ad.html" class="hidden sm:flex bg-secondary text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-600 transition-colors">
+                        Publier
+                    </a>
+                    <button class="md:hidden p-2 text-gray-600 hover:text-primary">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <a href="profile.html">
+                        <img src="https://via.placeholder.com/40" alt="Profile" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+        <!-- Profile Header -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden mb-6">
+            <!-- Cover Image -->
+            <div class="h-32 sm:h-48 md:h-64 bg-gradient-to-r from-primary to-green-600 relative">
+                <button class="absolute top-4 right-4 p-2 bg-white/20 backdrop-blur-sm rounded-lg text-white hover:bg-white/30 transition-colors hidden sm:flex items-center gap-2">
+                    <span class="material-symbols-outlined">photo_camera</span>
+                    <span class="text-sm font-medium">Modifier la couverture</span>
+                </button>
+            </div>
+            
+            <!-- Profile Info -->
+            <div class="px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8">
+                <div class="flex flex-col items-center sm:flex-row sm:items-end gap-4 sm:gap-6 -mt-12 sm:-mt-16 mb-6">
+                    <div class="relative group">
+                        <img src="https://via.placeholder.com/120" alt="Profile" class="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 border-white shadow-lg">
+                        <span class="absolute bottom-2 right-2 w-5 h-5 sm:w-6 sm:h-6 bg-green-500 border-2 sm:border-4 border-white rounded-full"></span>
+                        <button class="absolute inset-0 bg-black/50 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined">photo_camera</span>
+                        </button>
+                    </div>
+                    
+                    <div class="flex-1 text-center sm:text-left">
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-3 mb-2">
+                            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Jean Kamga</h1>
+                            <div class="flex gap-2">
+                                <span class="px-2 sm:px-3 py-1 bg-orange-100 text-orange-700 text-xs sm:text-sm font-semibold rounded-full flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">workspace_premium</span>
+                                    <span class="hidden sm:inline">Premium</span>
+                                </span>
+                                <span class="px-2 sm:px-3 py-1 bg-blue-100 text-blue-700 text-xs sm:text-sm font-semibold rounded-full flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">verified</span>
+                                    <span class="hidden sm:inline">Vérifié</span>
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-4 text-xs sm:text-sm text-gray-600 mb-3">
+                            <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">location_on</span>
+                                <span>Douala, Cameroun</span>
+                            </div>
+                            <div class="hidden sm:block text-gray-300">•</div>
+                            <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">calendar_today</span>
+                                <span class="hidden sm:inline">Membre depuis Janvier 2023</span>
+                                <span class="sm:hidden">Jan 2023</span>
+                            </div>
+                        </div>
+
+                        <!-- Bio Section -->
+                        <p class="text-sm text-gray-600 mb-4 max-w-2xl">
+                            Vendeur de confiance sur MBOA PLACE. Passionné par la tech et l'immobilier. Réponse rapide garantie ! 📱🏠
+                        </p>
+                        
+                        <div class="flex items-center justify-center sm:justify-start gap-2 mb-4">
+                            <div class="flex items-center">
+                                <span class="material-symbols-outlined text-yellow-500 text-lg">star</span>
+                                <span class="material-symbols-outlined text-yellow-500 text-lg">star</span>
+                                <span class="material-symbols-outlined text-yellow-500 text-lg">star</span>
+                                <span class="material-symbols-outlined text-yellow-500 text-lg">star</span>
+                                <span class="material-symbols-outlined text-gray-300 text-lg">star</span>
+                            </div>
+                            <span class="font-semibold text-gray-900">4.5</span>
+                            <span class="text-gray-600">(28 avis)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 w-full sm:w-auto">
+                        <a href="messaging.html" class="px-4 sm:px-6 py-2 sm:py-3 bg-primary text-white rounded-lg font-medium hover:bg-green-700 flex items-center justify-center gap-2 transition-colors">
+                            <span class="material-symbols-outlined">chat_bubble</span>
+                            <span class="hidden sm:inline">Envoyer un message</span>
+                            <span class="sm:hidden">Message</span>
+                        </a>
+                        <button class="px-4 sm:px-6 py-2 sm:py-3 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 flex items-center justify-center gap-2 transition-colors">
+                            <span class="material-symbols-outlined">person_add</span>
+                            Suivre
+                        </button>
+                        <button class="sm:hidden p-2 sm:p-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                            <span class="material-symbols-outlined">more_vert</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-gray-50 rounded-lg p-4 text-center">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-1">24</h3>
+                        <p class="text-sm text-gray-600">Annonces postées</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4 text-center">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-1">15</h3>
+                        <p class="text-sm text-gray-600">Articles vendus</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4 text-center">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-1">12</h3>
+                        <p class="text-sm text-gray-600">Avis reçus</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4 text-center">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-1">85%</h3>
+                        <p class="text-sm text-gray-600">Impact Communauté</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="bg-white rounded-xl shadow-sm mb-6">
+            <div class="border-b border-gray-200 overflow-x-auto">
+                <nav class="flex gap-4 sm:gap-8 px-4 sm:px-8 min-w-max">
+                    <button class="py-3 sm:py-4 border-b-2 border-primary text-primary font-semibold text-sm sm:text-base whitespace-nowrap">
+                        <span class="hidden sm:inline">Annonces (12)</span>
+                        <span class="sm:hidden">Annonces</span>
+                    </button>
+                    <button class="py-3 sm:py-4 text-gray-600 hover:text-gray-900 font-medium text-sm sm:text-base whitespace-nowrap">
+                        <span class="hidden sm:inline">Avis (28)</span>
+                        <span class="sm:hidden">Avis</span>
+                    </button>
+                    <button class="py-3 sm:py-4 text-gray-600 hover:text-gray-900 font-medium text-sm sm:text-base whitespace-nowrap">
+                        À propos
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Annonces Tab Content -->
+            <div class="p-4 sm:p-6 lg:p-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                    <!-- Ad Card 1 -->
+                    <a href="ad-detail.html" class="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
+                        <div class="relative">
+                            <img src="https://via.placeholder.com/400x300" alt="Product" class="w-full h-48 object-cover">
+                            <button class="absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center hover:bg-gray-100">
+                                <span class="material-symbols-outlined text-gray-600">favorite_border</span>
+                            </button>
+                            <span class="absolute top-3 left-3 px-3 py-1 bg-green-500 text-white text-xs font-semibold rounded-full">
+                                Neuf
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-gray-900 mb-2 line-clamp-2">Appartement F3 meublé - Bonapriso</h3>
+                            <p class="text-sm text-gray-600 mb-2 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">location_on</span>
+                                Bonapriso, Douala
+                            </p>
+                            <p class="text-xl font-bold text-primary mb-2">150 000 XAF<span class="text-sm text-gray-500 font-normal">/mois</span></p>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span>Il y a 2 jours</span>
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">visibility</span>
+                                    324
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Ad Card 2 -->
+                    <a href="ad-detail.html" class="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
+                        <div class="relative">
+                            <img src="https://via.placeholder.com/400x300" alt="Product" class="w-full h-48 object-cover">
+                            <button class="absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center hover:bg-gray-100">
+                                <span class="material-symbols-outlined text-gray-600">favorite_border</span>
+                            </button>
+                            <span class="absolute top-3 left-3 px-3 py-1 bg-blue-500 text-white text-xs font-semibold rounded-full">
+                                Occasion
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-gray-900 mb-2 line-clamp-2">iPhone 13 Pro 256GB - État impeccable</h3>
+                            <p class="text-sm text-gray-600 mb-2 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">location_on</span>
+                                Akwa, Douala
+                            </p>
+                            <p class="text-xl font-bold text-primary mb-2">450 000 XAF</p>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span>Il y a 3 jours</span>
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">visibility</span>
+                                    187
+                                </span>
+    </div>
+    
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Dashboard Authentication -->
+    <script src="js/dashboard-auth.js"></script>
+</body>
+</html>
+
+                    <!-- Ad Card 3 -->
+                    <a href="ad-detail.html" class="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
+                        <div class="relative">
+                            <img src="https://via.placeholder.com/400x300" alt="Product" class="w-full h-48 object-cover">
+                            <button class="absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center hover:bg-gray-100">
+                                <span class="material-symbols-outlined text-gray-600">favorite_border</span>
+                            </button>
+                            <span class="absolute top-3 left-3 px-3 py-1 bg-blue-500 text-white text-xs font-semibold rounded-full">
+                                Occasion
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-gray-900 mb-2 line-clamp-2">Toyota Corolla 2020 - Automatique</h3>
+                            <p class="text-sm text-gray-600 mb-2 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">location_on</span>
+                                Bali, Douala
+                            </p>
+                            <p class="text-xl font-bold text-primary mb-2">9 500 000 XAF</p>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span>Il y a 5 jours</span>
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">visibility</span>
+                                    89
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Ad Card 4 -->
+                    <a href="ad-detail.html" class="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
+                        <div class="relative">
+                            <img src="https://via.placeholder.com/400x300" alt="Product" class="w-full h-48 object-cover">
+                            <button class="absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center hover:bg-gray-100">
+                                <span class="material-symbols-outlined text-gray-600">favorite_border</span>
+                            </button>
+                            <span class="absolute top-3 left-3 px-3 py-1 bg-blue-500 text-white text-xs font-semibold rounded-full">
+                                Occasion
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-gray-900 mb-2 line-clamp-2">MacBook Pro M1 16GB RAM 512GB SSD</h3>
+                            <p class="text-sm text-gray-600 mb-2 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">location_on</span>
+                                Bonamoussadi, Douala
+                            </p>
+                            <p class="text-xl font-bold text-primary mb-2">850 000 XAF</p>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span>Il y a 1 semaine</span>
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">visibility</span>
+                                    412
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Ad Card 5 -->
+                    <a href="ad-detail.html" class="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
+                        <div class="relative">
+                            <img src="https://via.placeholder.com/400x300" alt="Product" class="w-full h-48 object-cover">
+                            <button class="absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center hover:bg-gray-100">
+                                <span class="material-symbols-outlined text-gray-600">favorite_border</span>
+                            </button>
+                            <span class="absolute top-3 left-3 px-3 py-1 bg-green-500 text-white text-xs font-semibold rounded-full">
+                                Neuf
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-gray-900 mb-2 line-clamp-2">Samsung Galaxy S23 Ultra 256GB</h3>
+                            <p class="text-sm text-gray-600 mb-2 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">location_on</span>
+                                Akwa, Douala
+                            </p>
+                            <p class="text-xl font-bold text-primary mb-2">650 000 XAF</p>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span>Il y a 1 semaine</span>
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">visibility</span>
+                                    256
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Ad Card 6 -->
+                    <a href="ad-detail.html" class="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
+                        <div class="relative">
+                            <img src="https://via.placeholder.com/400x300" alt="Product" class="w-full h-48 object-cover">
+                            <button class="absolute top-3 right-3 w-9 h-9 bg-white rounded-full flex items-center justify-center hover:bg-gray-100">
+                                <span class="material-symbols-outlined text-gray-600">favorite_border</span>
+                            </button>
+                            <span class="absolute top-3 left-3 px-3 py-1 bg-blue-500 text-white text-xs font-semibold rounded-full">
+                                Occasion
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-gray-900 mb-2 line-clamp-2">Canapé 3 places en cuir - Excellent état</h3>
+                            <p class="text-sm text-gray-600 mb-2 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">location_on</span>
+                                Logpom, Douala
+                            </p>
+                            <p class="text-xl font-bold text-primary mb-2">95 000 XAF</p>
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <span>Il y a 2 semaines</span>
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">visibility</span>
+                                    143
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Load More Button -->
+                <div class="text-center mt-8">
+                    <button class="px-8 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium">
+                        Charger plus d'annonces
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a1a1a] text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">MBOA PLACE</h3>
+                    <p class="text-gray-400 text-sm">Votre marketplace communautaire de confiance au Cameroun.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Liens rapides</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="home.html" class="hover:text-white">Accueil</a></li>
+                        <li><a href="listings.html" class="hover:text-white">Annonces</a></li>
+                        <li><a href="publish-ad.html" class="hover:text-white">Publier</a></li>
+                        <li><a href="dashboard.html" class="hover:text-white">Tableau de bord</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">Centre d'aide</a></li>
+                        <li><a href="#" class="hover:text-white">Nous contacter</a></li>
+                        <li><a href="#" class="hover:text-white">Signaler</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Légal</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">Conditions d'utilisation</a></li>
+                        <li><a href="#" class="hover:text-white">Politique de confidentialité</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2024 MBOA PLACE. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

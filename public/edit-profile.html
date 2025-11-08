@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier le Profil - MBOA PLACE</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#006B50',
+                        secondary: '#FF7A00',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="home.html" class="text-2xl font-bold text-primary">MBOA PLACE</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="dashboard.html" class="text-gray-700 hover:text-primary">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-3xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Modifier le Profil</h1>
+            <p class="text-gray-600">Mettez à jour vos informations personnelles</p>
+        </div>
+
+        <!-- Form -->
+        <div class="bg-white rounded-xl shadow-sm p-8">
+            <form id="profileForm">
+                <!-- Avatar Upload -->
+                <div class="mb-8">
+                    <label class="block text-sm font-semibold text-gray-700 mb-4">
+                        Photo de profil
+                    </label>
+                    
+                    <div class="flex items-center gap-6">
+                        <div class="relative group">
+                            <img id="avatarPreview" 
+                                 src="https://via.placeholder.com/120" 
+                                 alt="Avatar" 
+                                 class="w-32 h-32 rounded-full object-cover border-4 border-gray-200">
+                            
+                            <div class="absolute inset-0 bg-black bg-opacity-50 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
+                                 onclick="document.getElementById('avatarInput').click()">
+                                <span class="material-symbols-outlined text-white text-3xl">photo_camera</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <input type="file" 
+                                   id="avatarInput" 
+                                   accept="image/jpeg,image/jpg,image/png,image/webp" 
+                                   class="hidden">
+                            
+                            <button type="button" 
+                                    onclick="document.getElementById('avatarInput').click()"
+                                    class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-green-700 mb-2 flex items-center gap-2">
+                                <span class="material-symbols-outlined">upload</span>
+                                Changer la photo
+                            </button>
+                            
+                            <p class="text-sm text-gray-500">
+                                JPG, PNG ou WebP (max 5MB)
+                            </p>
+                            
+                            <button type="button"
+                                    id="removeAvatarBtn"
+                                    class="text-red-600 text-sm hover:underline mt-2 hidden">
+                                Supprimer la photo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Full Name -->
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Nom complet <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" 
+                           id="fullName"
+                           required
+                           placeholder="Jean Kamga"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+
+                <!-- Bio -->
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Bio
+                    </label>
+                    <textarea id="bio"
+                              rows="4"
+                              maxlength="500"
+                              placeholder="Parlez de vous..."
+                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                    <p class="text-sm text-gray-500 mt-2"><span id="bioCount">0</span>/500 caractères</p>
+                </div>
+
+                <!-- Phone -->
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Téléphone
+                    </label>
+                    <input type="tel" 
+                           id="phone"
+                           placeholder="+237 6XX XXX XXX"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+
+                <!-- Location -->
+                <div class="mb-8">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Localisation
+                    </label>
+                    <input type="text" 
+                           id="location"
+                           placeholder="Douala, Cameroun"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+
+                <!-- Messages -->
+                <div id="errorMessage" class="hidden mb-6 p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg"></div>
+                <div id="successMessage" class="hidden mb-6 p-4 bg-green-50 border border-green-200 text-green-700 rounded-lg"></div>
+
+                <!-- Action Buttons -->
+                <div class="flex justify-between items-center pt-6 border-t border-gray-200">
+                    <a href="dashboard.html" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium">
+                        Annuler
+                    </a>
+                    <button type="submit" id="submitBtn" class="px-8 py-3 bg-primary text-white rounded-lg hover:bg-green-700 font-medium flex items-center gap-2">
+                        <span>Enregistrer</span>
+                        <span class="material-symbols-outlined">save</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module">
+        import { profilesService, storageService } from '../src/lib/index.js';
+        import { getSupabase } from '../src/config/supabase.js';
+
+        const supabase = getSupabase();
+        const { data: { user } } = await supabase.auth.getUser();
+        
+        if (!user) {
+            window.location.href = 'login.html';
+        }
+
+        let selectedAvatarFile = null;
+        let currentProfile = null;
+
+        // Load current profile
+        async function loadProfile() {
+            try {
+                const { profile } = await profilesService.getCurrentProfile();
+                if (profile) {
+                    currentProfile = profile;
+                    document.getElementById('fullName').value = profile.full_name || '';
+                    document.getElementById('bio').value = profile.bio || '';
+                    document.getElementById('phone').value = profile.phone || '';
+                    document.getElementById('location').value = profile.location || '';
+                    
+                    if (profile.avatar_url) {
+                        document.getElementById('avatarPreview').src = profile.avatar_url;
+                        document.getElementById('removeAvatarBtn').classList.remove('hidden');
+                    }
+                    
+                    updateBioCount();
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+
+        // Avatar upload preview
+        document.getElementById('avatarInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            // Validate file
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Le fichier est trop volumineux (max 5MB)');
+                return;
+            }
+
+            if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(file.type)) {
+                alert('Format non supporté. Utilisez JPG, PNG ou WebP');
+                return;
+            }
+
+            selectedAvatarFile = file;
+
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('avatarPreview').src = e.target.result;
+                document.getElementById('removeAvatarBtn').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Remove avatar
+        document.getElementById('removeAvatarBtn').addEventListener('click', () => {
+            selectedAvatarFile = null;
+            document.getElementById('avatarInput').value = '';
+            document.getElementById('avatarPreview').src = 'https://via.placeholder.com/120';
+            document.getElementById('removeAvatarBtn').classList.add('hidden');
+        });
+
+        // Bio character counter
+        const bioInput = document.getElementById('bio');
+        const bioCount = document.getElementById('bioCount');
+        
+        function updateBioCount() {
+            bioCount.textContent = bioInput.value.length;
+        }
+        
+        bioInput.addEventListener('input', updateBioCount);
+
+        // Form submission
+        const form = document.getElementById('profileForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            errorMessage.classList.add('hidden');
+            successMessage.classList.add('hidden');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Enregistrement...</span>';
+
+            try {
+                let avatarUrl = currentProfile?.avatar_url;
+
+                // Upload avatar if changed
+                if (selectedAvatarFile) {
+                    submitBtn.innerHTML = '<span>Upload de la photo...</span>';
+                    
+                    const uploadResult = await storageService.uploadAvatar(selectedAvatarFile, user.id);
+                    
+                    if (!uploadResult.success) {
+                        throw new Error(uploadResult.error);
+                    }
+                    
+                    avatarUrl = uploadResult.url;
+                }
+
+                // Update profile
+                submitBtn.innerHTML = '<span>Mise à jour du profil...</span>';
+                
+                const profileData = {
+                    full_name: document.getElementById('fullName').value.trim(),
+                    bio: document.getElementById('bio').value.trim() || null,
+                    phone: document.getElementById('phone').value.trim() || null,
+                    location: document.getElementById('location').value.trim() || null,
+                    avatar_url: avatarUrl
+                };
+
+                const result = await profilesService.updateProfile(profileData);
+
+                if (result.success) {
+                    successMessage.textContent = 'Profil mis à jour avec succès !';
+                    successMessage.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                } else {
+                    throw new Error(result.error);
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                errorMessage.textContent = error.message || 'Erreur lors de la mise à jour';
+                errorMessage.classList.remove('hidden');
+                
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<span>Enregistrer</span><span class="material-symbols-outlined">save</span>';
+            }
+        });
+
+        // Initial load
+        loadProfile();
+    </script>
+</body>
+</html>

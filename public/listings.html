@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annonces - MBOA PLACE</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#006B50',
+                        secondary: '#FF7A00',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="home.html" class="text-2xl font-bold text-primary">MBOA PLACE</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="home.html" class="text-gray-700 hover:text-primary">Accueil</a>
+                    <a href="listings.html" class="text-primary font-medium">Annonces</a>
+                    <a href="messages.html" class="text-gray-700 hover:text-primary">Messages</a>
+                    <a href="dashboard.html" class="text-gray-700 hover:text-primary">Tableau de bord</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="publish-ad.html" class="bg-secondary text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-600">
+                        Publier une annonce
+                    </a>
+                    <a href="login.html" class="text-gray-700 hover:text-primary">
+                        <span class="material-symbols-outlined text-2xl">person</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Explorer les annonces</h1>
+            <p class="text-gray-600">Découvrez les meilleures offres de la communauté</p>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <!-- Search -->
+                <div class="md:col-span-2">
+                    <div class="relative">
+                        <input type="text" 
+                               id="searchInput"
+                               placeholder="Rechercher une annonce..."
+                               class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <span class="material-symbols-outlined absolute left-3 top-2.5 text-gray-400">search</span>
+                    </div>
+                </div>
+
+                <!-- Category Filter -->
+                <div>
+                    <select id="categoryFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="">Toutes catégories</option>
+                        <!-- Categories will be loaded dynamically -->
+                    </select>
+                </div>
+
+                <!-- Location Filter -->
+                <div>
+                    <input type="text" 
+                           id="locationFilter"
+                           placeholder="Localisation"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar Filters -->
+            <aside class="lg:w-64 flex-shrink-0">
+                <div class="bg-white rounded-lg shadow-sm p-6 sticky top-24">
+                    <h3 class="font-semibold text-gray-900 mb-4">Filtres</h3>
+                    
+                    <!-- Price Range -->
+                    <div class="mb-6">
+                        <h4 class="text-sm font-medium text-gray-700 mb-3">Prix (XAF)</h4>
+                        <div class="space-y-2">
+                            <input type="number" 
+                                   id="minPrice"
+                                   placeholder="Min"
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                            <input type="number" 
+                                   id="maxPrice"
+                                   placeholder="Max"
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Condition -->
+                    <div class="mb-6">
+                        <h4 class="text-sm font-medium text-gray-700 mb-3">État</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="radio" name="condition" value="" checked class="text-primary focus:ring-primary">
+                                <span class="ml-2 text-sm text-gray-700">Tous</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="condition" value="new" class="text-primary focus:ring-primary">
+                                <span class="ml-2 text-sm text-gray-700">Neuf</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="condition" value="like_new" class="text-primary focus:ring-primary">
+                                <span class="ml-2 text-sm text-gray-700">Comme neuf</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="condition" value="good" class="text-primary focus:ring-primary">
+                                <span class="ml-2 text-sm text-gray-700">Bon état</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="resetFilters" class="w-full px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 text-sm font-medium">
+                        Réinitialiser
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Listings Grid -->
+            <main class="flex-1">
+                <!-- Toolbar -->
+                <div class="flex items-center justify-between mb-6">
+                    <p id="resultsCount" class="text-sm text-gray-600">Chargement...</p>
+                    <select id="sortBy" class="px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="created_at">Plus récentes</option>
+                        <option value="price_asc">Prix croissant</option>
+                        <option value="price_desc">Prix décroissant</option>
+                    </select>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loading" class="flex justify-center py-12">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+                </div>
+
+                <!-- Error State -->
+                <div id="error" class="hidden text-center py-12">
+                    <span class="material-symbols-outlined text-red-500 text-6xl mb-4">error</span>
+                    <p class="text-gray-600">Erreur lors du chargement des annonces</p>
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty" class="hidden text-center py-12">
+                    <span class="material-symbols-outlined text-gray-300 text-6xl mb-4">inventory_2</span>
+                    <p class="text-gray-600">Aucune annonce trouvée</p>
+                </div>
+
+                <!-- Ads Grid -->
+                <div id="adsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Ads will be inserted here -->
+                </div>
+
+                <!-- Pagination -->
+                <div id="pagination" class="hidden mt-8 flex items-center justify-center gap-2">
+                    <!-- Pagination buttons will be inserted here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module">
+        import { adsService, categoriesService } from '../src/lib/index.js';
+
+        let currentPage = 1;
+        let totalPages = 1;
+        let filters = {
+            search: '',
+            category: '',
+            location: '',
+            minPrice: null,
+            maxPrice: null,
+            condition: '',
+            sortBy: 'created_at'
+        };
+
+        // Load categories
+        async function loadCategories() {
+            const { categories } = await categoriesService.getCategories();
+            const select = document.getElementById('categoryFilter');
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat.id;
+                option.dataset.slug = cat.slug || '';
+                option.textContent = cat.name;
+                select.appendChild(option);
+            });
+            return categories;
+        }
+
+        // Load ads
+        async function loadAds() {
+            const loading = document.getElementById('loading');
+            const error = document.getElementById('error');
+            const empty = document.getElementById('empty');
+            const grid = document.getElementById('adsGrid');
+            const resultsCount = document.getElementById('resultsCount');
+            const pagination = document.getElementById('pagination');
+
+            loading.classList.remove('hidden');
+            error.classList.add('hidden');
+            empty.classList.add('hidden');
+            grid.innerHTML = '';
+            pagination.classList.add('hidden');
+
+            try {
+                const { ads } = await adsService.getAllAds();
+                
+                // Apply filters
+                let filteredAds = ads.filter(ad => ad.status === 'active');
+
+                if (filters.search) {
+                    const search = filters.search.toLowerCase();
+                    filteredAds = filteredAds.filter(ad => 
+                        ad.title.toLowerCase().includes(search) || 
+                        ad.description.toLowerCase().includes(search)
+                    );
+                }
+
+                if (filters.category) {
+                    filteredAds = filteredAds.filter(ad => String(ad.category_id) === String(filters.category));
+                }
+
+                if (filters.location) {
+                    const location = filters.location.toLowerCase();
+                    filteredAds = filteredAds.filter(ad => 
+                        ad.location.toLowerCase().includes(location)
+                    );
+                }
+
+                if (filters.minPrice) {
+                    filteredAds = filteredAds.filter(ad => ad.price >= filters.minPrice);
+                }
+
+                if (filters.maxPrice) {
+                    filteredAds = filteredAds.filter(ad => ad.price <= filters.maxPrice);
+                }
+
+                if (filters.condition) {
+                    filteredAds = filteredAds.filter(ad => ad.condition === filters.condition);
+                }
+
+                // Sort
+                if (filters.sortBy === 'price_asc') {
+                    filteredAds.sort((a, b) => (a.price || 0) - (b.price || 0));
+                } else if (filters.sortBy === 'price_desc') {
+                    filteredAds.sort((a, b) => (b.price || 0) - (a.price || 0));
+                } else {
+                    filteredAds.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                }
+
+                loading.classList.add('hidden');
+
+                if (filteredAds.length === 0) {
+                    empty.classList.remove('hidden');
+                    resultsCount.textContent = '0 annonce trouvée';
+                    return;
+                }
+
+                // Pagination
+                const perPage = 12;
+                totalPages = Math.ceil(filteredAds.length / perPage);
+                const start = (currentPage - 1) * perPage;
+                const paginatedAds = filteredAds.slice(start, start + perPage);
+
+                resultsCount.textContent = `${filteredAds.length} annonce${filteredAds.length > 1 ? 's' : ''} trouvée${filteredAds.length > 1 ? 's' : ''}`;
+
+                grid.innerHTML = paginatedAds.map(ad => createAdCard(ad)).join('');
+
+                if (totalPages > 1) {
+                    renderPagination();
+                    pagination.classList.remove('hidden');
+                }
+
+            } catch (err) {
+                console.error('Error loading ads:', err);
+                loading.classList.add('hidden');
+                error.classList.remove('hidden');
+            }
+        }
+
+        function createAdCard(ad) {
+            const imageUrl = ad.images && ad.images.length > 0 ? ad.images[0] : 'https://via.placeholder.com/300x200';
+            const price = ad.price ? `${parseInt(ad.price).toLocaleString()} ${ad.currency || 'XAF'}` : 'Prix non spécifié';
+
+            return `
+                <a href="ad-detail.html?id=${ad.id}" class="block bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-all">
+                    <div class="relative h-48 bg-gray-200">
+                        <img src="${imageUrl}" alt="${ad.title}" class="w-full h-full object-cover">
+                        ${ad.categories ? `
+                            <span class="absolute top-2 right-2 px-2 py-1 bg-primary text-white text-xs font-semibold rounded">
+                                ${ad.categories.name}
+                            </span>
+                        ` : ''}
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-900 mb-1 line-clamp-1">${ad.title}</h3>
+                        <p class="text-sm text-gray-600 mb-2 line-clamp-2">${ad.description}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-primary">${price}</span>
+                            <span class="text-xs text-gray-500 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">location_on</span>
+                                ${ad.location}
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            `;
+        }
+
+        function renderPagination() {
+            const pagination = document.getElementById('pagination');
+            let html = '';
+
+            // Previous button
+            html += `
+                <button onclick="goToPage(${currentPage - 1})" 
+                        ${currentPage === 1 ? 'disabled' : ''}
+                        class="px-4 py-2 border border-gray-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50">
+                    Précédent
+                </button>
+            `;
+
+            // Page numbers
+            for (let i = 1; i <= Math.min(totalPages, 5); i++) {
+                html += `
+                    <button onclick="goToPage(${i})"
+                            class="px-4 py-2 border rounded-lg ${i === currentPage ? 'bg-primary text-white' : 'border-gray-300 hover:bg-gray-50'}">
+                        ${i}
+                    </button>
+                `;
+            }
+
+            // Next button
+            html += `
+                <button onclick="goToPage(${currentPage + 1})"
+                        ${currentPage === totalPages ? 'disabled' : ''}
+                        class="px-4 py-2 border border-gray-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50">
+                    Suivant
+                </button>
+            `;
+
+            pagination.innerHTML = html;
+        }
+
+        window.goToPage = function(page) {
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            loadAds();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Event listeners
+        let searchTimeout;
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                filters.search = e.target.value;
+                currentPage = 1;
+                loadAds();
+            }, 500);
+        });
+
+        document.getElementById('categoryFilter').addEventListener('change', (e) => {
+            filters.category = e.target.value;
+            currentPage = 1;
+            loadAds();
+        });
+
+        document.getElementById('locationFilter').addEventListener('input', (e) => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                filters.location = e.target.value;
+                currentPage = 1;
+                loadAds();
+            }, 500);
+        });
+
+        document.getElementById('minPrice').addEventListener('input', (e) => {
+            filters.minPrice = e.target.value ? parseFloat(e.target.value) : null;
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => loadAds(), 500);
+        });
+
+        document.getElementById('maxPrice').addEventListener('input', (e) => {
+            filters.maxPrice = e.target.value ? parseFloat(e.target.value) : null;
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => loadAds(), 500);
+        });
+
+        document.querySelectorAll('input[name="condition"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                filters.condition = e.target.value;
+                currentPage = 1;
+                loadAds();
+            });
+        });
+
+        document.getElementById('sortBy').addEventListener('change', (e) => {
+            filters.sortBy = e.target.value;
+            loadAds();
+        });
+
+        document.getElementById('resetFilters').addEventListener('click', () => {
+            filters = {
+                search: '',
+                category: '',
+                location: '',
+                minPrice: null,
+                maxPrice: null,
+                condition: '',
+                sortBy: 'created_at'
+            };
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('locationFilter').value = '';
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            document.querySelector('input[name="condition"][value=""]').checked = true;
+            document.getElementById('sortBy').value = 'created_at';
+            currentPage = 1;
+            loadAds();
+        });
+
+        // Initialize with query params (category by id or slug)
+        (async function initListings() {
+            const categories = await loadCategories();
+            const params = new URLSearchParams(window.location.search);
+            const catParam = params.get('category');
+            if (catParam) {
+                let matched = categories.find(c => String(c.id) === String(catParam) || (c.slug && c.slug.toLowerCase() === String(catParam).toLowerCase()));
+                if (matched) {
+                    document.getElementById('categoryFilter').value = matched.id;
+                    filters.category = matched.id;
+                }
+            }
+            await loadAds();
+        })();
+    </script>
+</body>
+</html>

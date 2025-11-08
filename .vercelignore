@@ -1,0 +1,8 @@
+node_modules/
+.deploy/
+deploy/
+.git/
+.gitignore
+*.log
+*.tmp
+.DS_Store

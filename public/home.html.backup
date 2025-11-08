@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html class="light" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MBOA PLACE - La place des Africains d'ici et d'ailleurs</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#006B50",
+            "secondary": "#FF7A00",
+            "background-light": "#FAF7F5",
+            "background-dark": "#1a1a1a",
+            "text-light": "#1C1C1C",
+            "text-dark": "#E0E0E0",
+          },
+          fontFamily: {
+            "display": ["Poppins", "sans-serif"],
+            "body": ["Inter", "sans-serif"],
+          },
+          borderRadius: {
+            "DEFAULT": "8px",
+            "lg": "16px",
+            "xl": "20px",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-body text-text-light dark:text-text-dark">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- TopNavBar -->
+<div class="w-full bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-gray-200 dark:border-gray-700 py-4">
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">hub</span>
+<h2 class="text-text-light dark:text-text-dark text-xl font-display font-bold tracking-tight">MBOA PLACE</h2>
+</div>
+<!-- Navigation Desktop -->
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-sm font-medium hover:text-primary dark:hover:text-primary transition-colors" href="home.html">Accueil</a>
+<!-- Categories Dropdown -->
+<div class="relative group">
+<button class="text-sm font-medium hover:text-primary dark:hover:text-primary transition-colors flex items-center gap-1">
+Catégories
+<span class="material-symbols-outlined text-base">expand_more</span>
+</button>
+<div class="absolute left-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+<div class="py-2">
+<a href="listings.html?category=immobilier" class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Immobilier</a>
+<a href="listings.html?category=emplois" class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Emplois</a>
+<a href="listings.html?category=vehicules" class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Véhicules</a>
+<a href="listings.html?category=services" class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Services</a>
+<a href="listings.html?category=electronique" class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Électronique</a>
+<a href="listings.html?category=mode" class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Mode</a>
+<a href="listings.html?category=maison" class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Maison</a>
+<a href="listings.html?category=evenements" class="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">Événements</a>
+<a href="listings.html" class="block px-4 py-2 text-sm font-medium text-primary hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors border-t border-gray-200 dark:border-gray-700 mt-1 pt-2">Voir toutes les catégories</a>
+</div>
+</div>
+</div>
+<a class="text-sm font-medium hover:text-primary dark:hover:text-primary transition-colors" href="#how-it-works">Comment ça marche</a>
+</nav>
+<!-- Search Bar -->
+<div class="hidden md:flex flex-1 max-w-md mx-6">
+<div class="relative w-full">
+<input type="text" placeholder="Rechercher une annonce..." class="w-full h-10 pl-10 pr-4 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl">search</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<a href="login.html" class="hidden md:flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 bg-secondary text-white text-sm font-bold leading-normal tracking-wide hover:bg-secondary/90 transition-colors">
+<span class="truncate">Publier une annonce</span>
+</a>
+<a href="login.html" class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200/50 dark:bg-gray-700/50 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined text-text-light dark:text-text-dark">person</span>
+</a>
+</div>
+</header>
+</div>
+</div>
+<main class="w-full">
+<!-- HeroSection -->
+<section class="w-full py-12 md:py-24 lg:py-32">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="@container">
+<div class="relative flex min-h-[520px] w-full flex-col gap-8 rounded-lg bg-cover bg-center bg-no-repeat items-center justify-center text-center p-10 overflow-hidden" style='background-image: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.2) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuB4fMRB7bIPVIB5PRguRwkECkBWnLbA7xbAcChQN4G2Le0QLYtFThQqPdRFlOaEZFhWW4nd_TI4713k6-Nlc4s7hmNcZjzVeFcx-80-fyi2iPXF4inCS8boLhst9O9ZDvhHEhr2-TjZEWX5wQm-xbVXfGnnvvjN6JSwtWXt-kCqADNVU3qTn6UPG4V1-BTfevFRZDA1T1hKPRez2mDhvxbdhJXqu0mR_xYWIr7I7AjrZWYjtsgJ73wqk-PfE1SWu-xuhn6OZeZVZlxc");'>
+<div class="flex flex-col gap-4 z-10">
+<h1 class="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+                    La place des Africains d'ici et d'ailleurs
+                  </h1>
+<h2 class="max-w-2xl mx-auto font-body text-lg font-normal text-gray-200 md:text-xl">
+                    Échangez, vendez et connectez-vous avec la communauté
+                  </h2>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-4 z-10">
+<a href="login.html" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-secondary text-white text-base font-bold tracking-wide transform hover:scale-105 transition-transform">
+<span class="truncate">Publier une annonce</span>
+</a>
+<a href="listings.html" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-transparent border-2 border-white text-white text-base font-bold tracking-wide hover:bg-white hover:text-text-light transition-colors">
+<span class="truncate">Rechercher</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Category Grid Section -->
+<section class="w-full py-12 md:py-20 lg:py-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="text-3xl font-bold font-display tracking-tight text-center mb-10">Parcourir par catégorie</h2>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
+<!-- Category Cards -->
+<a href="listings.html?category=immobilier" class="flex flex-col items-center justify-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/20 p-6 text-center cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl">real_estate_agent</span>
+<h3 class="text-base font-bold font-display leading-tight">Immobilier</h3>
+</a>
+<a href="listings.html?category=emplois" class="flex flex-col items-center justify-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/20 p-6 text-center cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl">work</span>
+<h3 class="text-base font-bold font-display leading-tight">Emplois</h3>
+</a>
+<a href="listings.html?category=vehicules" class="flex flex-col items-center justify-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/20 p-6 text-center cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl">directions_car</span>
+<h3 class="text-base font-bold font-display leading-tight">Véhicules</h3>
+</a>
+<a href="listings.html?category=services" class="flex flex-col items-center justify-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/20 p-6 text-center cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl">build</span>
+<h3 class="text-base font-bold font-display leading-tight">Services</h3>
+</a>
+<a href="listings.html?category=electronique" class="flex flex-col items-center justify-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/20 p-6 text-center cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl">devices</span>
+<h3 class="text-base font-bold font-display leading-tight">Électronique</h3>
+</a>
+<a href="listings.html?category=mode" class="flex flex-col items-center justify-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/20 p-6 text-center cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl">checkroom</span>
+<h3 class="text-base font-bold font-display leading-tight">Mode</h3>
+</a>
+<a href="listings.html?category=maison" class="flex flex-col items-center justify-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/20 p-6 text-center cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl">chair</span>
+<h3 class="text-base font-bold font-display leading-tight">Maison</h3>
+</a>
+<a href="listings.html?category=evenements" class="flex flex-col items-center justify-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/20 p-6 text-center cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl">celebration</span>
+<h3 class="text-base font-bold font-display leading-tight">Événements</h3>
+</a>
+<a href="listings.html?category=vendre" class="flex flex-col items-center justify-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/20 p-6 text-center cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl">sell</span>
+<h3 class="text-base font-bold font-display leading-tight">À vendre</h3>
+</a>
+<a href="listings.html?category=formation" class="flex flex-col items-center justify-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/20 p-6 text-center cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl">school</span>
+<h3 class="text-base font-bold font-display leading-tight">Formation</h3>
+</a>
+<a href="listings.html?category=sante-beaute" class="flex flex-col items-center justify-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/20 p-6 text-center cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl">health_and_safety</span>
+<h3 class="text-base font-bold font-display leading-tight">Santé &amp; Beauté</h3>
+</a>
+<a href="listings.html?category=animaux" class="flex flex-col items-center justify-center gap-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/20 p-6 text-center cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl">pets</span>
+<h3 class="text-base font-bold font-display leading-tight">Animaux</h3>
+</a>
+</div>
+</div>
+</section>
+<!-- Recent Listings Section -->
+<section class="w-full py-12 md:py-20 lg:py-24 bg-white dark:bg-gray-900/50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="text-3xl font-bold font-display tracking-tight text-center mb-10">Annonces récentes</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Listing Cards -->
+<div class="flex flex-col overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-xl transition-shadow duration-300">
+<img alt="Modern laptop on a clean desk" class="h-56 w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjBm0Fzvi1C7anXQKP4SICZXjX0JG7YKyQiutFcZAYyd1SyIFgK_ltZoq4WiqC_qTmEjQFKG7IDbW9P4l2fftjgCbNjPiS5Vyq2fBW_QF4JT9pWoQs8fKghz8LbrGaqKnFuOs4BvA4M249cCv81D4EKzpXIXvJ3FA7g1m2d7Tzzs9Whp48i1YroU5JFBUQx3MY0Uj1ZKkJMbhnkPgM9dv5H9j1hYyPHL778JXTvv93CEvxLgDPLIhGcYGV8mAzFnI0Ab_aK6-9dATs"/>
+<div class="p-4 flex flex-col flex-grow">
+<h3 class="font-display font-bold text-lg mb-2">Macbook Pro 14" M1 Pro</h3>
+<p class="font-body font-bold text-primary text-xl mb-3">$1,500</p>
+<div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mt-auto">
+<span class="material-symbols-outlined text-base">location_on</span>
+<span>Dakar, Senegal</span>
+</div>
+<div class="flex items-center gap-2 mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+<img alt="User avatar" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2U0A3ps-cpzR8BqgggmtDoJmY52KEbW0BBmdiYohTDzLI_43Bu4XLHwv773iCbQmNWOF_O8otRzcdMWwV7hLHyJq029hu0F2pNzmPXni6ih9IS2pWg6jV0yF-AqE9Vfv3Ea4OKM3tUCA8Q5iE9juRtkcux5RGd7QG1pqqO240f5Tib0nnvui3cdYL-VW6vweQ_OeuhLW6xDUpL8AHkKeRV6F7Kz6TtNP_2Q9iu3-DlZqgP4a6YBEd4GR5jI3DLZ36mvGnLKEc7bEP"/>
+<span class="text-sm font-medium">Alioune Sow</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-xl transition-shadow duration-300">
+<img alt="A pair of red running shoes" class="h-56 w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADqT-jl3EXXgPQuwAIBuCizmK9vL2aiDJ2Ievvpj6y99V4fOJiKAzENbdRb2YCmXFjnCeC3WyHckP-s4-bil9eNZVKgy88_V1Hw5qBMiCw7Y7xWUnS4Y6w-75xLAaZDjh3ParEbVJH-2xRERY6fnTqCesYm9eW4P5f0VROnSzSfl7oqAzWQ2F2EOqG1KtIh9lVBVmOp8AeN2bBkyVAiQKdT7DFJrMljE08DliaC_GPXWdBWM5-RuaWRbaqr2VVOk-HB7p04y_PYblJ"/>
+<div class="p-4 flex flex-col flex-grow">
+<h3 class="font-display font-bold text-lg mb-2">Nike Air Max - Taille 42</h3>
+<p class="font-body font-bold text-primary text-xl mb-3">$120</p>
+<div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mt-auto">
+<span class="material-symbols-outlined text-base">location_on</span>
+<span>Abidjan, Côte d'Ivoire</span>
+</div>
+<div class="flex items-center gap-2 mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+<img alt="User avatar" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN8jCNaXMr99euSJOwiolEsNKqo_8jObaMtEkZ7DUlZS-AfDYpxrDmNiDVtqhfrxn9_qQ8VehOy5wVC3egmCPmIHd5DdvbYNGIFinyzhZq26eAf0l8LaY5l95HBPQwTK6v_KdEuXWGs2zoZovmJ38L5wHPFXYLTBySv8ipRhgybv9h46p3rAdQuXY7MII6XtCRpvM3-gs1guokY7voL1hmcYx7tusUJspZS4CYtE34ZE-tdwZU_u3F8IzLnbH7i7tllqcWKfhO2mov"/>
+<span class="text-sm font-medium">Aya Koné</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-xl transition-shadow duration-300">
+<img alt="A healthy monstera plant in a pot" class="h-56 w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK6DEdXnZ97i2eqNEZf_MU0FXSdF5IH-egK54Axr1ra3RQZyd_Yu7tXL6e7RlxZ-zyB2zcEWJICUanJBQzOuY4k3WqcJUlGgNrYRW1EP_u_Jzy5pk-NB5UqPHkJpgLVew2RjgZyiW3wK22vUrrsVH3t6SxBg9HOUkahTfhrU6J7dS15XSbrGaNP8nnV7ISsMrtCsOj1jnia26dpOjiwRgirezlfHfVQW8ABWzqKq9KBlF4P6ssY098rpI480fQju5ad6P4eso3Xd9U"/>
+<div class="p-4 flex flex-col flex-grow">
+<h3 class="font-display font-bold text-lg mb-2">Plante d'intérieur Monstera</h3>
+<p class="font-body font-bold text-primary text-xl mb-3">$45</p>
+<div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mt-auto">
+<span class="material-symbols-outlined text-base">location_on</span>
+<span>Paris, France</span>
+</div>
+<div class="flex items-center gap-2 mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+<img alt="User avatar" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXESTue7G7Q3DEUaHghNao6aV1B2gSvNB5X1ag5xkASBubxcVR5HR0edU_x_SXDzQz2kVH8qGyEgEicmcaqCtkT0l7W8idFaUZ3J7qYpS53Vn39oD_2X1ad5U5MrLATpYlIjPMRJbTuUfpNELwYQkPyDz7pwFTKfJomPzxLmoavHnyOjlb_jfDY3i9WzUhrGwV_OlZWH4Gn1tBYMdFwZz82HDBGQTiz84gix7zMoAc2CCPiARnC7kAtnXfv-mlnLPf3OuZ25Wuft3n"/>
+<span class="text-sm font-medium">Fatima Diallo</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 text-center">
+<a href="listings.html" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold tracking-wide hover:bg-primary/90 transition-colors mx-auto">
+<span class="truncate">Voir toutes les annonces</span>
+</a>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section id="how-it-works" class="w-full py-12 md:py-20 lg:py-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="text-3xl font-bold font-display tracking-tight text-center mb-12">Comment ça marche</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+<div class="flex flex-col items-center">
+<div class="flex items-center justify-center h-20 w-20 rounded-full bg-primary/10 dark:bg-primary/20 mb-5">
+<span class="material-symbols-outlined text-primary text-4xl">edit_square</span>
+</div>
+<h3 class="text-xl font-bold font-display mb-2">1. Créez votre annonce</h3>
+<p class="text-gray-600 dark:text-gray-300 max-w-xs">Publiez facilement votre article ou service avec des photos et une description claire en quelques minutes.</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="flex items-center justify-center h-20 w-20 rounded-full bg-primary/10 dark:bg-primary/20 mb-5">
+<span class="material-symbols-outlined text-primary text-4xl">group</span>
+</div>
+<h3 class="text-xl font-bold font-display mb-2">2. Connectez-vous avec les acheteurs</h3>
+<p class="text-gray-600 dark:text-gray-300 max-w-xs">Communiquez en toute sécurité avec les membres intéressés de la communauté via notre plateforme.</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="flex items-center justify-center h-20 w-20 rounded-full bg-primary/10 dark:bg-primary/20 mb-5">
+<span class="material-symbols-outlined text-primary text-4xl">local_shipping</span>
+</div>
+<h3 class="text-xl font-bold font-display mb-2">3. Réalisez l'échange en toute sécurité</h3>
+<p class="text-gray-600 dark:text-gray-300 max-w-xs">Organisez une rencontre ou une livraison et finalisez votre transaction en toute confiance.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Banner -->
+<section class="w-full py-12 md:py-20 lg:py-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="bg-primary rounded-lg p-10 md:p-16 text-center">
+<h2 class="text-3xl md:text-4xl font-bold font-display tracking-tight text-white mb-6">Prêt à rejoindre la communauté?</h2>
+<div class="flex flex-wrap items-center justify-center gap-4">
+<a href="login.html" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-secondary text-white text-base font-bold tracking-wide hover:bg-secondary/90 transition-colors">
+<span class="truncate">Publier une annonce</span>
+</a>
+<a href="register.html" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary border-2 border-white text-white text-base font-bold tracking-wide hover:bg-white hover:text-primary transition-colors">
+<span class="truncate">Créer un compte gratuit</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-primary text-white mt-auto">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
+<div class="col-span-2 lg:col-span-1">
+<h2 class="text-xl font-display font-bold">MBOA PLACE</h2>
+<p class="mt-2 text-sm text-gray-200">La place de marché pour les Africains, par les Africains.</p>
+</div>
+<div>
+<h3 class="font-bold font-display tracking-wider uppercase">Liens rapides</h3>
+<ul class="mt-4 space-y-2 text-sm">
+<li><a class="text-gray-300 hover:text-white" href="#">À propos</a></li>
+<li><a class="text-gray-300 hover:text-white" href="#">Contact</a></li>
+<li><a class="text-gray-300 hover:text-white" href="#">FAQ</a></li>
+</ul>
+</div>
+<div>
+<h3 class="font-bold font-display tracking-wider uppercase">Légal</h3>
+<ul class="mt-4 space-y-2 text-sm">
+<li><a class="text-gray-300 hover:text-white" href="#">Conditions d'utilisation</a></li>
+<li><a class="text-gray-300 hover:text-white" href="#">Politique de confidentialité</a></li>
+<li><a class="text-gray-300 hover:text-white" href="#">Règles de la communauté</a></li>
+</ul>
+</div>
+<div class="col-span-2 md:col-span-1">
+<h3 class="font-bold font-display tracking-wider uppercase">Suivez-nous</h3>
+<div class="flex mt-4 space-x-4">
+<a aria-label="Facebook" class="text-gray-300 hover:text-white" href="#">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.323-1.325z"></path></svg>
+</a>
+<a aria-label="Twitter" class="text-gray-300 hover:text-white" href="#">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616v.064c0 2.298 1.634 4.218 3.799 4.66-.400.108-.822.165-1.258.165-.304 0-.598-.03-.886-.083.615 1.884 2.399 3.264 4.52 3.304-1.622 1.272-3.666 2.029-5.88 2.029-.383 0-.76-.022-1.13-.067 2.099 1.35 4.596 2.138 7.29 2.138 8.745 0 13.528-7.234 13.528-13.528 0-.206-.005-.412-.013-.618.928-.67 1.733-1.512 2.37-2.457z"></path></svg>
+</a>
+<a aria-label="Instagram" class="text-gray-300 hover:text-white" href="#">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.012 3.584-.07 4.85c-.148 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.07-1.645-.07-4.85s.012-3.584.07-4.85c.148-3.225 1.664-4.771 4.919-4.919 1.266-.057 1.644-.069 4.85-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.947s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+<div class="mt-8 border-t border-gray-100/20 pt-8 text-center text-sm text-gray-300">
+<p>© 2024 MBOA PLACE. Tous droits réservés.</p>
+</div>
+</div>
+</footer>
+</div>
+</div>
+
+<!-- JavaScript Files -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/auth.js" defer></script>
+<script>
+  // Simple script to ensure page is responsive
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('✅ MBOA PLACE - Page d\'accueil chargée');
+    
+    // Mobile menu toggle
+    const mobileMenuBtn = document.querySelector('[data-mobile-menu-btn]');
+    const mobileMenu = document.querySelector('[data-mobile-menu]');
+    
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  });
+</script>
+</body>
+</html>

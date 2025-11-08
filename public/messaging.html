@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - MBOA PLACE</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#006B50',
+                        secondary: '#FF7A00',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="home.html" class="text-2xl font-bold text-primary">MBOA PLACE</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="home.html" class="text-gray-700 hover:text-primary">Accueil</a>
+                    <a href="listings.html" class="text-gray-700 hover:text-primary">Annonces</a>
+                    <a href="messaging.html" class="text-primary font-medium">Messages</a>
+                    <a href="dashboard.html" class="text-gray-700 hover:text-primary">Tableau de bord</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="publish-ad.html" class="bg-secondary text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-600">
+                        Publier une annonce
+                    </a>
+                    <a href="profile.html">
+                        <img src="https://via.placeholder.com/40" alt="Profile" class="w-10 h-10 rounded-full">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="flex h-[calc(100vh-64px)]">
+        <!-- Left Sidebar - Icon Navigation -->
+        <div class="w-16 bg-[#1a1a1a] flex flex-col items-center py-6 space-y-6">
+            <button class="p-3 text-white hover:bg-gray-800 rounded-lg">
+                <span class="material-symbols-outlined">home</span>
+            </button>
+            <button class="p-3 bg-primary text-white rounded-lg">
+                <span class="material-symbols-outlined">chat_bubble</span>
+            </button>
+            <button class="p-3 text-white hover:bg-gray-800 rounded-lg">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button class="p-3 text-white hover:bg-gray-800 rounded-lg">
+                <span class="material-symbols-outlined">star</span>
+            </button>
+            <button class="p-3 text-white hover:bg-gray-800 rounded-lg mt-auto">
+                <span class="material-symbols-outlined">settings</span>
+            </button>
+        </div>
+
+        <!-- Conversations List -->
+        <div class="w-80 bg-white border-r border-gray-200 flex flex-col">
+            <!-- Search Bar -->
+            <div class="p-4 border-b border-gray-200">
+                <h2 class="text-xl font-bold mb-3">Messages</h2>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                        search
+                    </span>
+                    <input 
+                        type="text" 
+                        placeholder="Rechercher une conversation..." 
+                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                    >
+                </div>
+            </div>
+
+            <!-- Conversations -->
+            <div class="flex-1 overflow-y-auto">
+                <!-- Active Conversation -->
+                <div class="p-4 border-b border-gray-200 bg-green-50 hover:bg-green-100 cursor-pointer">
+                    <div class="flex items-start gap-3">
+                        <div class="relative">
+                            <img src="https://via.placeholder.com/48" alt="User" class="w-12 h-12 rounded-full">
+                            <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-1">
+                                <h4 class="font-semibold text-gray-900 truncate">Marie Dupont</h4>
+                                <span class="text-xs text-gray-500">14:32</span>
+                            </div>
+                            <p class="text-sm text-gray-600 truncate">Est-ce que l'appartement est toujours disponible ?</p>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-xs text-gray-500">Appartement F3 Bonapriso</span>
+                            </div>
+                        </div>
+                        <span class="flex-shrink-0 w-5 h-5 bg-primary text-white text-xs rounded-full flex items-center justify-center">
+                            2
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Other Conversations -->
+                <div class="p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer">
+                    <div class="flex items-start gap-3">
+                        <div class="relative">
+                            <img src="https://via.placeholder.com/48" alt="User" class="w-12 h-12 rounded-full">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-1">
+                                <h4 class="font-semibold text-gray-900 truncate">Jean Kamga</h4>
+                                <span class="text-xs text-gray-500">Hier</span>
+                            </div>
+                            <p class="text-sm text-gray-500 truncate">Merci pour les informations</p>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-xs text-gray-500">iPhone 13 Pro</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer">
+                    <div class="flex items-start gap-3">
+                        <div class="relative">
+                            <img src="https://via.placeholder.com/48" alt="User" class="w-12 h-12 rounded-full">
+                            <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-1">
+                                <h4 class="font-semibold text-gray-900 truncate">Sophie Mbarga</h4>
+                                <span class="text-xs text-gray-500">15 Jan</span>
+                            </div>
+                            <p class="text-sm text-gray-500 truncate">Je suis intéressée, on peut se voir ?</p>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-xs text-gray-500">Toyota Corolla 2020</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer">
+                    <div class="flex items-start gap-3">
+                        <div class="relative">
+                            <img src="https://via.placeholder.com/48" alt="User" class="w-12 h-12 rounded-full">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-1">
+                                <h4 class="font-semibold text-gray-900 truncate">Paul Nkeng</h4>
+                                <span class="text-xs text-gray-500">12 Jan</span>
+                            </div>
+                            <p class="text-sm text-gray-500 truncate">D'accord, je vous recontacte</p>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-xs text-gray-500">MacBook Pro M1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer">
+                    <div class="flex items-start gap-3">
+                        <div class="relative">
+                            <img src="https://via.placeholder.com/48" alt="User" class="w-12 h-12 rounded-full">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-1">
+                                <h4 class="font-semibold text-gray-900 truncate">Alice Fotso</h4>
+                                <span class="text-xs text-gray-500">10 Jan</span>
+                            </div>
+                            <p class="text-sm text-gray-500 truncate">C'est parfait, merci !</p>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-xs text-gray-500">Canapé 3 places</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="flex-1 flex flex-col bg-gray-50">
+            <!-- Chat Header -->
+            <div class="bg-white border-b border-gray-200 p-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <img src="https://via.placeholder.com/48" alt="User" class="w-12 h-12 rounded-full">
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Marie Dupont</h3>
+                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                En ligne
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <span class="material-symbols-outlined">call</span>
+                        </button>
+                        <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <span class="material-symbols-outlined">videocam</span>
+                        </button>
+                        <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                            <span class="material-symbols-outlined">more_vert</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ad Card in Header -->
+                <div class="mt-4 p-3 bg-gray-50 rounded-lg flex items-center gap-3">
+                    <img src="https://via.placeholder.com/60" alt="Product" class="w-16 h-16 object-cover rounded-lg">
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-sm text-gray-900">Appartement F3 meublé - Bonapriso</h4>
+                        <p class="text-sm text-primary font-semibold">150 000 XAF/mois</p>
+                    </div>
+                    <a href="ad-detail.html" class="text-primary text-sm font-medium hover:underline">Voir l'annonce</a>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Date Separator -->
+                <div class="flex items-center justify-center">
+                    <span class="px-4 py-1 bg-gray-200 text-gray-600 text-xs rounded-full">Aujourd'hui</span>
+                </div>
+
+                <!-- Received Message -->
+                <div class="flex items-start gap-3">
+                    <img src="https://via.placeholder.com/40" alt="User" class="w-10 h-10 rounded-full">
+                    <div>
+                        <div class="bg-white p-4 rounded-lg rounded-tl-none shadow-sm max-w-md">
+                            <p class="text-gray-800">Bonjour, je suis intéressée par votre appartement. Est-ce qu'il est toujours disponible ?</p>
+                        </div>
+                        <span class="text-xs text-gray-500 mt-1 block">14:28</span>
+                    </div>
+                </div>
+
+                <!-- Sent Message -->
+                <div class="flex items-start gap-3 justify-end">
+                    <div>
+                        <div class="bg-primary text-white p-4 rounded-lg rounded-tr-none shadow-sm max-w-md">
+                            <p>Bonjour ! Oui, l'appartement est toujours disponible. Vous pouvez venir le visiter quand vous voulez.</p>
+                        </div>
+                        <span class="text-xs text-gray-500 mt-1 block text-right">14:30</span>
+                    </div>
+                    <img src="https://via.placeholder.com/40" alt="You" class="w-10 h-10 rounded-full">
+                </div>
+
+                <!-- Received Message -->
+                <div class="flex items-start gap-3">
+                    <img src="https://via.placeholder.com/40" alt="User" class="w-10 h-10 rounded-full">
+                    <div>
+                        <div class="bg-white p-4 rounded-lg rounded-tl-none shadow-sm max-w-md">
+                            <p class="text-gray-800">Parfait ! Je peux passer demain dans l'après-midi. Vers 15h ça vous va ?</p>
+                        </div>
+                        <span class="text-xs text-gray-500 mt-1 block">14:32</span>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="flex items-start gap-3">
+                    <img src="https://via.placeholder.com/40" alt="User" class="w-10 h-10 rounded-full">
+                    <div class="bg-white p-4 rounded-lg rounded-tl-none shadow-sm">
+                        <div class="flex gap-1">
+                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message Input -->
+            <div class="bg-white border-t border-gray-200 p-4">
+                <div class="flex items-end gap-3">
+                    <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                        <span class="material-symbols-outlined">add_circle</span>
+                    </button>
+                    <button class="p-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                        <span class="material-symbols-outlined">image</span>
+                    </button>
+                    <div class="flex-1 relative">
+                        <textarea 
+                            rows="1" 
+                            placeholder="Écrire un message..." 
+                            class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                        ></textarea>
+                        <button class="absolute right-3 bottom-3 text-gray-600 hover:text-gray-800">
+                            <span class="material-symbols-outlined">sentiment_satisfied</span>
+                        </button>
+                    </div>
+                    <button class="p-3 bg-primary text-white rounded-lg hover:bg-green-700">
+                        <span class="material-symbols-outlined">send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Dashboard Authentication -->
+    <script src="js/dashboard-auth.js"></script>
+</body>
+</html>

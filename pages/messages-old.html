@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - MBOA PLACE</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/messaging.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-store"></i> MBOA PLACE
+            </a>
+            <div class="nav-links">
+                <a href="../index.html">Accueil</a>
+                <a href="./browse.html">Parcourir</a>
+                <a href="./messages.html" class="active">Messages</a>
+                <a href="./post-ad.html" class="btn-primary">Poster une annonce</a>
+                <a href="./dashboard.html"><i class="fas fa-user"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="messaging-container">
+        <!-- Conversations List -->
+        <div class="conversations-panel">
+            <div class="conversations-header">
+                <h2>Conversations</h2>
+                <div class="search-conversations">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchConversations" placeholder="Rechercher...">
+                </div>
+            </div>
+            <div id="conversationsList" class="conversations-list">
+                <!-- Conversations will be loaded here -->
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Chargement des conversations...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Panel -->
+        <div class="chat-panel">
+            <div id="emptyState" class="empty-state">
+                <i class="fas fa-comments"></i>
+                <h3>Sélectionnez une conversation</h3>
+                <p>Choisissez une conversation dans la liste pour commencer à discuter</p>
+            </div>
+
+            <div id="chatContainer" class="chat-container" style="display: none;">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                    <div class="chat-user-info">
+                        <img id="chatUserAvatar" src="../assets/images/default-avatar.png" alt="Avatar" class="user-avatar">
+                        <div>
+                            <h3 id="chatUserName">Nom de l'utilisateur</h3>
+                            <p id="chatAdTitle" class="ad-title-link"></p>
+                        </div>
+                    </div>
+                    <button id="closeChatBtn" class="close-chat-btn" title="Fermer">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Messages Area -->
+                <div id="messagesArea" class="messages-area">
+                    <!-- Messages will be loaded here -->
+                </div>
+
+                <!-- Message Input -->
+                <div class="message-input-container">
+                    <form id="messageForm" class="message-form">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Écrivez votre message..." 
+                            rows="1"
+                            maxlength="1000"
+                        ></textarea>
+                        <button type="submit" class="send-btn" id="sendBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    <div class="message-info">
+                        <small id="charCount">0/1000</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 MBOA PLACE. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="../src/components/chat.js"></script>
+</body>
+</html>

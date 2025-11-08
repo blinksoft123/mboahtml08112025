@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html class="light" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Annonces - MBOA PLACE</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#006B50",
+            "secondary": "#FF7A00",
+            "background": "#FDFBF7",
+            "text-primary": "#1A1A1A",
+            "text-secondary": "#555555",
+            "border-color": "#E5E1DA",
+          },
+          fontFamily: {
+            "display": ["Poppins", "sans-serif"],
+            "body": ["Inter", "sans-serif"],
+          },
+          borderRadius: {
+            "DEFAULT": "0.375rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          boxShadow: {
+            'soft': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+          }
+        },
+      },
+    }
+</script>
+<style>
+    body {
+        background-color: #FDFBF7;
+    }
+</style>
+</head>
+<body class="bg-background font-body text-text-primary">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 w-full bg-background/80 backdrop-blur-sm shadow-sm">
+<div class="container mx-auto px-4">
+<div class="flex h-20 items-center justify-between">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-4xl">travel_explore</span>
+<h2 class="font-display text-2xl font-bold leading-tight tracking-tighter text-text-primary">MBOA PLACE</h2>
+</div>
+<nav class="hidden items-center gap-6 lg:flex">
+<a class="text-text-primary font-body text-sm font-medium hover:text-primary" href="home.html">Accueil</a>
+<a class="text-primary font-body text-sm font-bold" href="listings.html">Annonces</a>
+<a class="text-text-primary font-body text-sm font-medium hover:text-primary" href="messaging.html">Messages</a>
+<a class="text-text-primary font-body text-sm font-medium hover:text-primary" href="dashboard.html">Tableau de bord</a>
+</nav>
+</div>
+<div class="flex flex-1 items-center justify-end gap-4">
+<a href="publish-ad.html" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 bg-secondary text-white font-body text-sm font-bold leading-normal tracking-[0.015em] hover:bg-secondary/90 transition-colors">
+<span class="truncate">Publier une annonce</span>
+</a>
+<button class="hidden sm:flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-transparent text-text-secondary gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5 hover:bg-gray-200/50 transition-colors">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+</button>
+<button class="hidden sm:flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-transparent text-text-secondary gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5 hover:bg-gray-200/50 transition-colors">
+<span class="material-symbols-outlined text-2xl">chat</span>
+</button>
+<a href="profile.html" class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAlBaYFckkEc64WBlZER-OcKLx22yjzhn_eBEjw6X--9kNPhHbJ39rl-vjjTyccR4qTzlpHJNcPsKIlLGbad8rnOs5Yk9pakBNXyoA591iATMmUXBCWHQSGgWoI_6U3wcDnfjV7ZsNrJcVc0n5f5swhfeKcEZh1tjcKinO0MKG7LcNaBgnC7ikpn4BAeMCIUVBI0LI41wAodXqBnqwrHMqBAR61aoaT603MFFCE1qEH0Q7hRSz4-S8YTQdBlcdPgWtoU0l1LUizhp6y");'></a>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="container mx-auto flex-1 px-4 py-8">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between gap-3 p-4">
+<h1 class="font-display text-4xl font-bold leading-tight tracking-tight text-text-primary min-w-72">Explorer les annonces</h1>
+</div>
+<!-- Search and Filters Bar -->
+<div class="sticky top-20 z-10 bg-background/80 backdrop-blur-sm p-4 rounded-xl -mt-2">
+<div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+<label class="flex flex-col min-w-40 h-12 w-full col-span-1 md:col-span-2">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full border border-border-color bg-white">
+<div class="text-text-secondary flex items-center justify-center pl-4 border-r-0">
+<span class="material-symbols-outlined text-2xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-text-primary focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-text-secondary pl-2 font-body text-base font-normal leading-normal" placeholder="Rechercher..." value=""/>
+</div>
+</label>
+<button class="flex h-12 w-full shrink-0 items-center justify-between rounded-lg border border-border-color bg-white px-4">
+<span class="flex items-center gap-x-2">
+<span class="material-symbols-outlined text-text-secondary text-2xl">location_on</span>
+<p class="text-text-secondary font-body text-sm font-medium leading-normal">Localisation</p>
+</span>
+<span class="material-symbols-outlined text-text-secondary text-2xl">expand_more</span>
+</button>
+<button class="flex h-12 w-full shrink-0 items-center justify-between rounded-lg border border-border-color bg-white px-4">
+<span class="flex items-center gap-x-2">
+<span class="material-symbols-outlined text-text-secondary text-2xl">category</span>
+<p class="text-text-secondary font-body text-sm font-medium leading-normal">Catégorie</p>
+</span>
+<span class="material-symbols-outlined text-text-secondary text-2xl">expand_more</span>
+</button>
+<button class="flex h-12 w-full shrink-0 items-center justify-between rounded-lg border border-border-color bg-white px-4">
+<span class="flex items-center gap-x-2">
+<span class="material-symbols-outlined text-text-secondary text-2xl">attach_money</span>
+<p class="text-text-secondary font-body text-sm font-medium leading-normal">Prix</p>
+</span>
+<span class="material-symbols-outlined text-text-secondary text-2xl">expand_more</span>
+</button>
+</div>
+</div>
+<div class="mt-8 flex flex-col lg:flex-row gap-8">
+<!-- Sidebar -->
+<aside class="w-full lg:w-1/4">
+<div class="space-y-6 rounded-xl border border-border-color bg-white/50 p-6">
+<div>
+<h3 class="font-display font-semibold mb-4">État</h3>
+<div class="space-y-2 font-body text-sm">
+<div class="flex items-center">
+<input class="h-4 w-4 text-primary focus:ring-primary border-border-color" id="new" name="condition" type="radio"/>
+<label class="ml-3 text-text-primary" for="new">Neuf</label>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 text-primary focus:ring-primary border-border-color" id="used" name="condition" type="radio"/>
+<label class="ml-3 text-text-primary" for="used">Occasion</label>
+</div>
+</div>
+</div>
+<div>
+<h3 class="font-display font-semibold mb-4">Sous-catégories</h3>
+<div class="space-y-2 font-body text-sm">
+<div class="flex items-center">
+<input class="h-4 w-4 rounded text-primary focus:ring-primary border-border-color" id="clothing" type="checkbox"/>
+<label class="ml-3 text-text-primary" for="clothing">Vêtements</label>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 rounded text-primary focus:ring-primary border-border-color" id="jewelry" type="checkbox"/>
+<label class="ml-3 text-text-primary" for="jewelry">Bijoux</label>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 rounded text-primary focus:ring-primary border-border-color" id="accessories" type="checkbox"/>
+<label class="ml-3 text-text-primary" for="accessories">Accessoires</label>
+</div>
+</div>
+</div>
+<div>
+<h3 class="font-display font-semibold mb-4">Évaluation vendeur</h3>
+<div class="flex items-center space-x-1 text-yellow-500">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined text-gray-300">star_outline</span>
+<span class="text-text-secondary text-sm ml-2">& Plus</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Listings -->
+<div class="w-full lg:w-3/4">
+<!-- Toolbar -->
+<div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-lg bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-2xl">grid_view</span>
+</button>
+<button class="p-2 rounded-lg text-text-secondary hover:bg-gray-200/50">
+<span class="material-symbols-outlined text-2xl">view_list</span>
+</button>
+</div>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-white border border-border-color text-text-primary gap-2 text-sm font-medium leading-normal min-w-0 px-4 hover:bg-gray-200/50 transition-colors">
+<span class="truncate">Trier par: Récent</span>
+<span class="material-symbols-outlined text-xl">expand_more</span>
+</button>
+</div>
+<!-- Grid of Listing Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<a href="ad-detail.html" class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-soft transition-all hover:shadow-lg">
+<div class="aspect-h-3 aspect-w-4 overflow-hidden">
+<img class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCGcIKFr4X3N2xSQrdLFqacWDjZBBjP78PIEK0zBM75I2LBRYNHBw_paY9cMBTLO_7NN8aUK2jB3x3C8Ty_xcN3jaOOqAMTq7aVCqxuPV38fu0DlsVVccr-tTTvyR0M1cwabbsZd7YvW0Ne2H18Ngh57C4AowJxtWXbO1K9-l_muU8W1raYiEgKj-BkTX1ZyUcCrtPOuyIVOPKxOz6TTSkg9IlF1dv89UgoFmV3KtlobN5cYn2FUWpdLeKVm5n8205guSBe9jWtW9-"/>
+</div>
+<div class="flex flex-col flex-1 p-4">
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-display font-semibold text-text-primary pr-2">Écharpe Kente artisanale</h3>
+<span class="inline-block whitespace-nowrap rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-primary">Mode</span>
+</div>
+<p class="mt-2 text-sm text-text-secondary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">location_on</span>
+Accra, Ghana
+</p>
+</div>
+<p class="mt-4 font-display text-lg font-bold text-primary">50,00 €</p>
+</div>
+</a>
+<!-- Card 2 -->
+<a href="ad-detail.html" class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-soft transition-all hover:shadow-lg">
+<div class="aspect-h-3 aspect-w-4 overflow-hidden">
+<img class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3JK4oWOZy8knjX-PHRUiYFDTXL2nK2D9WycUqkqktsVWBiqYGpNE0jPl-48WXiWx23B2qK6nlhZEjgtMyJj8ryF_XOFLC6Dl115fcQplRAg53zhkikqb-P5kHVzS8AhLCioF3ogbc6i1k5WMzjG5wqYjbfWY0sOy7-nn9zS0lv4wEgLl63mCoqjzCXFiWwhU2wWSl-nYgRC28Up4L3lGeFGE_iFfG1Kanj94HoxjINzBXyqvU74qfYmZkgrsmZIdzLV940Mb_ZOoo"/>
+</div>
+<div class="flex flex-col flex-1 p-4">
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-display font-semibold text-text-primary pr-2">Bracelets perlés Maasai</h3>
+<span class="inline-block whitespace-nowrap rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-primary">Bijoux</span>
+</div>
+<p class="mt-2 text-sm text-text-secondary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">location_on</span>
+Nairobi, Kenya
+</p>
+</div>
+<p class="mt-4 font-display text-lg font-bold text-primary">25,00 €</p>
+</div>
+</a>
+<!-- Card 3 -->
+<a href="ad-detail.html" class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-soft transition-all hover:shadow-lg">
+<div class="aspect-h-3 aspect-w-4 overflow-hidden">
+<img class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLRZvqFkqCNrD7x1lQGWLWaEa9G2YLzePQ4DabZVcMFWTyPwHWP_xZa2Ea9E-b6jLCjLpLNF2RNCeiRXwf0GAJY6WYX7PVUqhmKrfcXShHaocXFMN2FijI0B2mEfYY94cNwxwnaHXooYTdD6lHQ122NbZUUhRpYb1akWnoqiCwmw9FDHV4mrwNxIA1JiHgbjKWI-8wdEcSEMaV_McxypEmfA7O1mz7g9cLuMR3H9FGho_ttohZFDkhJ2_7REKvYulP0RmBjJBh93uQ"/>
+</div>
+<div class="flex flex-col flex-1 p-4">
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-display font-semibold text-text-primary pr-2">Textile Mudcloth authentique</h3>
+<span class="inline-block whitespace-nowrap rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-primary">Décoration</span>
+</div>
+<p class="mt-2 text-sm text-text-secondary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">location_on</span>
+Bamako, Mali
+</p>
+</div>
+<p class="mt-4 font-display text-lg font-bold text-primary">120,00 €</p>
+</div>
+</a>
+<!-- Card 4 -->
+<a href="ad-detail.html" class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-soft transition-all hover:shadow-lg">
+<div class="aspect-h-3 aspect-w-4 overflow-hidden">
+<img class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuf3xzBruxv0rVb9yQ6aChXda5adBGppHtjTZXxudfhalXulxmW7yxv-yk4lriN9i7zNuu5-_A4j_xT7qiSceBzIdH0doOHGCNv2TE9CUwNP0U_ic6pbyZycMW_tcKUpAuM9Kyb_4PRdGBvul_sUtKecNpzEUCSuH4r0h4VYdrgd75b9ORHXL0RqPgRhJMd-4ic07b91tFOcTIZJcfRcRbCOVW_PieRSr9STekjW7-4SM6M9CoYKGw_BcRITiHSO-GqnIEvVQZitrC"/>
+</div>
+<div class="flex flex-col flex-1 p-4">
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-display font-semibold text-text-primary pr-2">Masque cérémoniel sculpté</h3>
+<span class="inline-block whitespace-nowrap rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-primary">Art</span>
+</div>
+<p class="mt-2 text-sm text-text-secondary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">location_on</span>
+Lagos, Nigéria
+</p>
+</div>
+<p class="mt-4 font-display text-lg font-bold text-primary">250,00 €</p>
+</div>
+</a>
+<!-- Card 5 -->
+<a href="ad-detail.html" class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-soft transition-all hover:shadow-lg">
+<div class="aspect-h-3 aspect-w-4 overflow-hidden">
+<img class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSpKWf0uJ64B1RdKrF4ipFaaHEa1GQXwXUPNM1SvX5LrK7eoOAQIWFbvnbTR8za62o003Vj47-3CYy3_o5b4GYtSW95cbq19Iu0cFlyO8D5EKZH2QRHKTaULMq__xkZXpwpNHz_J7_dr1qUZt-tjrRuAscVVZ0MvqNZvl_nCV6og_i81xrzEhymmzY79aajIod0z-IRhYorutqiZ5-1TyCA4nbDWhPTgEOjC5MdWjsGcQD9ISPdslnkguOq-wadKcvfGZ7zop5emOu"/>
+</div>
+<div class="flex flex-col flex-1 p-4">
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-display font-semibold text-text-primary pr-2">Panier Bolga tissé main</h3>
+<span class="inline-block whitespace-nowrap rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-primary">Sacs</span>
+</div>
+<p class="mt-2 text-sm text-text-secondary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">location_on</span>
+Bolgatanga, Ghana
+</p>
+</div>
+<p class="mt-4 font-display text-lg font-bold text-primary">45,00 €</p>
+</div>
+</a>
+<!-- Card 6 -->
+<a href="ad-detail.html" class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-soft transition-all hover:shadow-lg">
+<div class="aspect-h-3 aspect-w-4 overflow-hidden">
+<img class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0cDpEbFAYxYi9zTmb3ZJnmeep6TnQiLjIc_7-l-YvzIexZJngBSQ5oS5GyXEU1MU1NkQ6MwKvu6TjvCpoLU41BqKdkZkdUQr7fhndLK8MDpPEp6dmSLwvt5zP3K1rKAYGXNwKcFESQ2PwgId464nOI0sNV98apGG7w8yXE_Wv6IA4gwDSxd1kGjEgrFDhmy3W7dnTKQO6xS5BiG1c8cd-ESAn_2LL5JZzI3LhCVMpcTvpRhg-uiS68GZWeZOJEOKOUZN6b8O7BR8t"/>
+</div>
+<div class="flex flex-col flex-1 p-4">
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-display font-semibold text-text-primary pr-2">Café éthiopien bio</h3>
+<span class="inline-block whitespace-nowrap rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-primary">Alimentation</span>
+</div>
+<p class="mt-2 text-sm text-text-secondary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">location_on</span>
+Addis-Abeba, Éthiopie
+</p>
+</div>
+<p class="mt-4 font-display text-lg font-bold text-primary">30,00 €</p>
+</div>
+</a>
+</div>
+<!-- Pagination -->
+<div class="mt-12 flex justify-center">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white font-body text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="truncate">Charger plus</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>

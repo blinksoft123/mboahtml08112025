@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramètres - MBOA PLACE</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { primary: '#006B50', secondary: '#FF7A00' } } }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="home.html" class="text-2xl font-bold text-primary">MBOA PLACE</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="home.html" class="text-gray-700 hover:text-primary">Accueil</a>
+                    <a href="listings.html" class="text-gray-700 hover:text-primary">Annonces</a>
+                    <a href="messaging.html" class="text-gray-700 hover:text-primary">Messages</a>
+                    <a href="dashboard.html" class="text-gray-700 hover:text-primary">Tableau de bord</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="publish-ad.html" class="bg-secondary text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-600">Publier une annonce</a>
+                    <a href="profile.html"><img src="https://via.placeholder.com/40" alt="Profile" class="w-10 h-10 rounded-full"></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white min-h-screen shadow-sm">
+            <div class="p-6">
+                <div class="flex items-center gap-3 mb-6">
+                    <img data-user-avatar src="https://via.placeholder.com/56" alt="Profile" class="w-14 h-14 rounded-full">
+                    <div>
+                        <h3 class="font-semibold text-gray-900" data-user-name>Chargement...</h3>
+                        <p class="text-sm text-gray-500" data-user-email></p>
+                    </div>
+                </div>
+                <nav class="space-y-1">
+                    <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <span class="material-symbols-outlined">dashboard</span>
+                        <span class="font-medium">Tableau de bord</span>
+                    </a>
+                    <a href="mes-annonces.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <span class="material-symbols-outlined">inventory_2</span>
+                        <span class="font-medium">Mes annonces</span>
+                    </a>
+                    <a href="mes-favoris.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <span class="material-symbols-outlined">favorite</span>
+                        <span class="font-medium">Mes favoris</span>
+                    </a>
+                    <a href="messaging.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <span class="material-symbols-outlined">chat_bubble</span>
+                        <span class="font-medium">Messages</span>
+                        <span class="ml-auto bg-red-500 text-white text-xs px-2 py-1 rounded-full">5</span>
+                    </a>
+                    <a href="mes-avis.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="font-medium">Mes avis</span>
+                    </a>
+                    <a href="profile.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <span class="material-symbols-outlined">person</span>
+                        <span class="font-medium">Mon profil</span>
+                    </a>
+                    <a href="parametres.html" class="flex items-center gap-3 px-4 py-3 text-white bg-primary rounded-lg">
+                        <span class="material-symbols-outlined">settings</span>
+                        <span class="font-medium">Paramètres</span>
+                    </a>
+                    <div class="border-t border-gray-200 my-4"></div>
+                    <button data-auth="logout" class="w-full flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg text-left">
+                        <span class="material-symbols-outlined">logout</span>
+                        <span class="font-medium">Déconnexion</span>
+                    </button>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Paramètres</h1>
+                <p class="text-gray-600">Gérez vos préférences et votre sécurité</p>
+            </div>
+
+            <!-- Settings Sections -->
+            <div class="space-y-6">
+                <!-- Profile Settings -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                        <span class="material-symbols-outlined">person</span>
+                        Profil
+                    </h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Nom complet</label>
+                            <input type="text" value="Jean Kamga" class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+                            <input type="email" value="jean.kamga@email.com" class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Téléphone</label>
+                            <input type="tel" value="+237 6 XX XX XX XX" class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Bio</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg" placeholder="Parlez un peu de vous..."></textarea>
+                        </div>
+                        <button class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-green-700 font-medium">Sauvegarder</button>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                        <span class="material-symbols-outlined">security</span>
+                        Sécurité
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="border-b border-gray-200 pb-4">
+                            <button class="w-full flex items-center justify-between hover:text-primary">
+                                <span class="font-semibold text-gray-900">Changer le mot de passe</span>
+                                <span class="material-symbols-outlined">chevron_right</span>
+                            </button>
+                        </div>
+                        <div class="border-b border-gray-200 pb-4">
+                            <div class="flex items-center justify-between">
+                                <span class="font-semibold text-gray-900">Authentification à deux facteurs</span>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="w-full flex items-center justify-between hover:text-primary">
+                                <span class="font-semibold text-gray-900">Sessions actives</span>
+                                <span class="material-symbols-outlined">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Settings -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                        <span class="material-symbols-outlined">notifications</span>
+                        Notifications
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-gray-200 pb-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Nouveaux messages</h4>
+                                <p class="text-sm text-gray-600">Recevoir une notification pour chaque nouveau message</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer notification-toggle">
+                                <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-gray-200 pb-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Avis de vente</h4>
+                                <p class="text-sm text-gray-600">Notifications quand un produit est vendu</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer notification-toggle">
+                                <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Promotions et offres</h4>
+                                <p class="text-sm text-gray-600">Recevoir nos meilleures offres et promotions</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer notification-toggle">
+                                <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Settings -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                        <span class="material-symbols-outlined">payment</span>
+                        Paiement
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="border border-gray-200 rounded-lg p-4 flex items-center justify-between">
+                            <div>
+                                <p class="font-semibold text-gray-900">Carte Visa ****5432</p>
+                                <p class="text-sm text-gray-600">Expire 12/2026</p>
+                            </div>
+                            <button class="text-red-600 hover:text-red-700">Supprimer</button>
+                        </div>
+                        <button class="w-full px-6 py-3 border border-primary text-primary rounded-lg hover:bg-green-50 font-medium">
+                            <span class="material-symbols-outlined inline mr-2">add</span>
+                            Ajouter une carte
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Privacy Settings -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                        <span class="material-symbols-outlined">privacy_tip</span>
+                        Confidentialité
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-gray-200 pb-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Profil public</h4>
+                                <p class="text-sm text-gray-600">Rendre votre profil visible par tous</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer" data-privacy="public">
+                                <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Afficher mon email</h4>
+                                <p class="text-sm text-gray-600">Permet aux acheteurs de vous contacter directement</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" data-privacy="show_email">
+                                <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="bg-red-50 border border-red-200 rounded-xl p-6">
+                    <h2 class="text-xl font-bold text-red-700 mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined">warning</span>
+                        Zone de danger
+                    </h2>
+                    <p class="text-red-600 mb-4">Ces actions sont irréversibles. Procédez avec prudence.</p>
+                    <button class="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium">Supprimer mon compte</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Dashboard Authentication -->
+    <script src="js/dashboard-auth.js"></script>
+    
+    <!-- Settings Page Controller -->
+    <script type="module" src="js/parametres-page.js"></script>
+</body>
+</html>

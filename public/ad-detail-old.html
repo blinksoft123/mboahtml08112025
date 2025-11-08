@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html class="light" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Collier artisanal - MBOA PLACE</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#006B50",
+            "secondary": "#FF7A00",
+            "background-light": "#FFFBF5",
+            "background-dark": "#1a1a1a",
+            "text-light": "#333333",
+            "text-dark": "#e0e0e0"
+          },
+          fontFamily: {
+            "display": ["Poppins", "sans-serif"],
+            "body": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "0.75rem",
+            "xl": "1rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+</script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-body">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm sticky top-0 z-50 w-full border-b border-gray-200 dark:border-gray-700">
+<div class="container mx-auto px-4">
+<div class="flex items-center justify-between h-20">
+<div class="flex items-center gap-8">
+<a href="home.html" class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined text-4xl">hub</span>
+<h2 class="text-2xl font-bold font-display text-text-light dark:text-text-dark">MBOA PLACE</h2>
+</a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-semibold hover:text-primary dark:hover:text-primary transition-colors" href="home.html">Accueil</a>
+<a class="text-sm font-semibold hover:text-primary dark:hover:text-primary transition-colors" href="listings.html">Annonces</a>
+<a class="text-sm font-semibold hover:text-primary dark:hover:text-primary transition-colors" href="messaging.html">Messages</a>
+<a class="text-sm font-semibold hover:text-primary dark:hover:text-primary transition-colors" href="dashboard.html">Tableau de bord</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<a href="publish-ad.html" class="flex min-w-[90px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-5 bg-secondary text-white text-sm font-bold hover:bg-secondary/90 transition-colors">
+<span class="truncate">Publier</span>
+</a>
+<button class="flex min-w-[90px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-5 bg-transparent border border-primary text-primary text-sm font-bold hover:bg-primary/10 transition-colors">
+<span class="truncate">Connexion</span>
+</button>
+<a href="profile.html" class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD5tdz_MQIEYSLlUlYZH1VhoAx-d03K6sQ6uHm-_p1sF5CYdnKWboZcLVz8K4PkK5oKGzkZryKg6oywKCWHxk7rEKrmF8XrWY_a9g8RbV6FynZzzBoRAzZZGj9dt1jSd8T4im4QvRHBE9ZvJl6_B0M1dKbza7eX1vjrbV8VEGuYuM2olxBCrU5GeqgJyGDmIkhgPjZ1ddzgdeL4T6VxFaQLmqZWZuItTRklDNaWaUsI9J9vFx3AZtBZcsvyoEfg4mubfZ_p9RBtKaAB");'></a>
+</div>
+</div>
+</div>
+</header>
+<main class="layout-container flex h-full grow flex-col">
+<div class="container mx-auto px-4 py-8">
+<div class="layout-content-container flex flex-col gap-6">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2">
+<a class="text-gray-500 dark:text-gray-400 text-sm font-medium hover:text-primary dark:hover:text-primary" href="home.html">Accueil</a>
+<span class="text-gray-400 dark:text-gray-500 text-sm font-medium">/</span>
+<a class="text-gray-500 dark:text-gray-400 text-sm font-medium hover:text-primary dark:hover:text-primary" href="listings.html">Art &amp; Artisanat</a>
+<span class="text-gray-400 dark:text-gray-500 text-sm font-medium">/</span>
+<span class="text-text-light dark:text-text-dark text-sm font-medium">Collier perlé artisanal</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- Header Image -->
+<div class="w-full bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden rounded-xl min-h-[480px] shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBAujnkKbqHXXR4Djz4mj4wedpGWdLFrHq8lSt9y4cpf4kY7kKiWy8qZxleArPbbOaKy_HPMjyLoFxggJ2JbhBr7919kgSXQaZVne3a1zR--Z5IrvnyFMdzf8s1UAu1EpZw99AdMQd9Gr8b3ZFp9aOsSKxyCOUJiFnCdw-OM2Yn2H-OXwBSAj6WSFUGYhMVcpA062pSJsB20MQCVhp3PKfGPEsBuzCJgkY--7THEkkHe7bbLBnE8NyEBuJ_9o4b61MFRON8667Li6GY");'></div>
+<!-- Thumbnails -->
+<div class="grid grid-cols-5 gap-4">
+<div class="w-full aspect-square bg-center bg-no-repeat bg-cover rounded-lg border-2 border-primary cursor-pointer" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDVHiu0G1A2BM1UpkrJfplT-le8YTh2liUfCAmXZlaKrmhCLmokIFCBF5u2QXjjEQORZ5jzNtwYJvam_R5Fn05_g4B46FC44yhISQqekQEedym8gD-EHKqHBfPd6cb2lsZv1QRzTIl7tQ5dwM83rRA4X1QHskvv2QZH2FNtStecS7bwzIsr_92mb3u0c6ASzetyu1DEdml_NkdLTRDF8iK7TGAbs5UK9kBos0uiqDt4w7qh7ZOqRFRBBhWnqREP76Fsjze86MCPg3JA");'></div>
+<div class="w-full aspect-square bg-center bg-no-repeat bg-cover rounded-lg cursor-pointer hover:border-2 hover:border-primary" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA54gEOFZrGYmQUFKVepmwg1Gj5jJf9vJ2twr6fEUufRyXd1zZ_SjEU0BQNoTHFW8YPbgMb_rUvkvkG30bIfhYBcttib4m2gO9N16m8WxPJEvp6RLDdObpHrhf1yOGF45jTPZzJfYMLN9sTyhM5b140xk-90UfQsnIAf0zN1E8dXO2p7SB3HlUfE8Wocw8dLA6OUJaXcAxzRFjHB6CsM8XcVhFJEjF1I1C5p__N_5KYzkrfHaKeAF_r7GVRH34E-ZFMW5BxmwPkjou2");'></div>
+<div class="w-full aspect-square bg-center bg-no-repeat bg-cover rounded-lg cursor-pointer hover:border-2 hover:border-primary" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAjO8TQRkHsnDa4-d7kJQ8tkq4JxCKyfU7iUq_XvRPvbzJTQEIQBJ8_1ofrk5MtaHETiYhqEw0Os6Inkqj4A1k2MHCmpM9Tj6uOrCZARKL9g5wh2KfBjnDcHCN1sf_mYzw68W_z1I_uBV1fxG8Oy4GLIqwa6XvbznS9FC3Agiw_3DQdEYfDcGHaeslQgoxBMLGFAZ4QGWzLzjL4elQkvQlUuWtJUGzMB9zS8thnoZ8EGhdfkGzE3AAFx2nLCAWyoa01EZpAi3S-GDXo");'></div>
+</div>
+<!-- Ad Details -->
+<div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal pb-3">Publié le 27 juillet 2024 dans Art &amp; Artisanat</p>
+<h1 class="text-text-light dark:text-text-dark text-4xl font-bold leading-tight tracking-tight font-display">Collier perlé artisanal</h1>
+<p class="text-primary text-3xl font-bold mt-4 font-display">75,00 €</p>
+<!-- Description Section -->
+<div class="mt-6 border-t border-gray-200 dark:border-gray-700 pt-6">
+<h2 class="text-xl font-bold font-display text-text-light dark:text-text-dark mb-4">Description</h2>
+<p class="text-gray-600 dark:text-gray-300 leading-relaxed font-body">
+Découvrez la beauté de l'artisanat africain avec ce magnifique collier perlé fait main. Chaque perle est soigneusement sélectionnée et enfilée par des artisans qualifiés d'une communauté locale au Kenya, rendant chaque pièce unique. Les couleurs vives et les motifs complexes sont inspirés des bijoux traditionnels Maasai, symbolisant la culture, la force et la beauté.
+<br/><br/>
+Ce collier est fabriqué avec des perles de verre de haute qualité et durables et un fermoir sécurisé. C'est un accessoire polyvalent qui peut rehausser une tenue simple ou ajouter une touche finale à un look plus formel. Parfait comme cadeau ou pour vous faire plaisir. En achetant cet article, vous soutenez directement les artisans et leurs familles.
+</p>
+</div>
+</div>
+</div>
+<!-- Right Column -->
+<div class="lg:col-span-1 flex flex-col gap-6">
+<!-- Seller Info Card -->
+<div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm flex flex-col items-center text-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-24 mb-4 border-4 border-primary/20" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuALQ1TrQOdDGf0jFEK-QiT-q-sKv9_h1lSxakfbsmiPieMCgtCwDSoAOX9ZhdF4gQmBHKVZqbJMhe5ee_1XvPQLTm6YCU77UF6rqoPHc0yDkgAfhe9Qbwoy26I7uDAJldikEXcqgwu7Ha25aqHrnCxMZsSwFANk5AZhYn4XBxtqR0wX9B5HR7laO3l_c_VVrfZWj3t-cXOYg36uhWGceUYQdzAxg7miPAgYzo8zsICb_aDs5GwSD4gY86VNLV92K7ypdadjDkpYGvav");'></div>
+<h3 class="text-lg font-bold font-display text-text-light dark:text-text-dark">Kofi Adom</h3>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-secondary text-lg">star</span>
+<span class="material-symbols-outlined text-secondary text-lg">star</span>
+<span class="material-symbols-outlined text-secondary text-lg">star</span>
+<span class="material-symbols-outlined text-secondary text-lg">star</span>
+<span class="material-symbols-outlined text-secondary/40 text-lg">star_half</span>
+<span class="text-sm text-gray-500 dark:text-gray-400 ml-1">(4.5)</span>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Membre depuis janvier 2022</p>
+</div>
+<!-- Action Buttons Card -->
+<div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
+<a href="messaging.html" class="w-full flex cursor-pointer items-center justify-center overflow-hidden rounded-full h-14 px-6 bg-primary text-white text-lg font-bold hover:bg-primary/90 transition-colors shadow-md">
+<span class="truncate">Contacter le vendeur</span>
+</a>
+<div class="flex justify-center gap-6 mt-6">
+<button class="flex flex-col items-center text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">
+<div class="w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">favorite</span>
+</div>
+<span class="text-xs mt-2 font-semibold">Ajouter aux favoris</span>
+</button>
+<button class="flex flex-col items-center text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors">
+<div class="w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">share</span>
+</div>
+<span class="text-xs mt-2 font-semibold">Partager</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Related Ads -->
+<div class="mt-8">
+<h2 class="text-2xl font-bold font-display mb-4">Annonces similaires</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<a href="ad-detail.html" class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
+<div class="w-full h-48 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAM6gLOAqZhIbxR_xXo3yDE_9OX6WLpgreRs8Z9X7tQ2cSHxPj2d2i9TowPiOhatilEFXATS7eQCLAhnKug3M3JUCLSYO3GXC9PtbKMYDi0TYOkzZwdWdalFbGtDiIMPxm5hlJh1jDhqcBz-WTDDVa-Jduep_C-G_wYYh_ca3ukTvnZdhHaJTZYzbQr25jsg2CWuVNCW5Jp_GJDCkexlqKl4Y7vr9l7vbTv6P-VyxJ7OTN6477gHVlXb-F1hFABMdxrNWodM2Yn4BeS')"></div>
+<div class="p-4">
+<h3 class="font-bold text-md truncate font-display">Panier tissé traditionnel</h3>
+<p class="text-primary font-bold mt-1">45,00 €</p>
+</div>
+</a>
+<a href="ad-detail.html" class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
+<div class="w-full h-48 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD43dWJv5WY-kmV0tCDUooO-xzv2VhwtgeODgX2vkb5FgeljZTleQtuTT90fv1yuLM1f2rqwYgPoRtGmuFMiY55CP9GJVbvZZadu6wobH9nva8lM3tVstPROKHU5I_jQp9WgzynBQ8hogEvw372Tk_4PMGHxm5SZGVFHcd2Dcx8bW0KFkIyqSBnl_HTEJI9aLe_LilYd2PqlNt49QbA575bwlVwhUXCVNMi8mwztDQX1XayitswpyRzV0K5D9O4EYMcYwj1QTzYqX1n')"></div>
+<div class="p-4">
+<h3 class="font-bold text-md truncate font-display">Tissu Kente coloré</h3>
+<p class="text-primary font-bold mt-1">30,00 € / mètre</p>
+</div>
+</a>
+<a href="ad-detail.html" class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
+<div class="w-full h-48 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCf1IiO6IoYr6xQLKlv6d_Q_Rnf_omdLFYkgsiDJjzroKDj_2ZJADSEzR-ccLfyJstCn9A9LwjkH3Z124ho8EoO2iIATZmJXk0hQAKSSJqi6wADJh9_xH9xo7WT8OB3fXXmc205150xPJvpHyP8asIvNVu1mJx_Pq4mhjM0HtGkjdUz7C7tCxAzLFKSjPn0-3OEPgQjz6iGTqq5rUhfSlX_a8AYnfvZyR7Bpqyi6x_pvrPPOO6HzjxrVgsJDR4E2Eoq6XQ6viGfaxrV')"></div>
+<div class="p-4">
+<h3 class="font-bold text-md truncate font-display">Masque en bois sculpté</h3>
+<p class="text-primary font-bold mt-1">120,00 €</p>
+</div>
+</a>
+<a href="ad-detail.html" class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
+<div class="w-full h-48 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCfcA1NTfOKi8_pb_jkKeOD3xyZS4ffGe3SCxUn-pSAdA4lboaP9MHRd8DxNG6aCMoYSVkppUFUwQpQVky561R4Fa0RYKXFgSdmsfnAjRuo-coCyR0UWeO7rlMX1IH1sS10AD-bQdExXZ5112-fMn1DeXUvwIWtXyxBZrTM1JzrqezEN6H8dyhY1GyFo1kfCE_Gt5pYYyB0MKXJ0sBZkNhNrVAnX-lPm71PquciXaBGw6hT_3R0AOOaNSXqO905TfKXm4pa8YoGrzLB')"></div>
+<div class="p-4">
+<h3 class="font-bold text-md truncate font-display">Set de poterie artisanale</h3>
+<p class="text-primary font-bold mt-1">60,00 €</p>
+</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>

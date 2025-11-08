@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Favoris - MBOA PLACE</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#006B50',
+                        secondary: '#FF7A00',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="home.html" class="text-2xl font-bold text-primary">MBOA PLACE</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="home.html" class="text-gray-700 hover:text-primary">Accueil</a>
+                    <a href="listings.html" class="text-gray-700 hover:text-primary">Annonces</a>
+                    <a href="messages.html" class="text-gray-700 hover:text-primary">Messages</a>
+                    <a href="dashboard.html" class="text-primary font-medium">Tableau de bord</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="publish-ad.html" class="bg-secondary text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-600">
+                        Publier une annonce
+                    </a>
+                    <button id="logoutBtn" class="text-gray-700 hover:text-primary">
+                        <span class="material-symbols-outlined">logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white min-h-screen shadow-sm">
+            <div class="p-6">
+                <div class="flex items-center gap-3 mb-6">
+                    <img id="sidebarAvatar" src="https://via.placeholder.com/56" alt="Profile" class="w-14 h-14 rounded-full">
+                    <div>
+                        <h3 id="userName" class="font-semibold text-gray-900">Chargement...</h3>
+                        <p id="userEmail" class="text-sm text-gray-500"></p>
+                    </div>
+                </div>
+
+                <nav class="space-y-1">
+                    <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <span class="material-symbols-outlined">dashboard</span>
+                        <span class="font-medium">Tableau de bord</span>
+                    </a>
+                    <a href="mes-annonces.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <span class="material-symbols-outlined">inventory_2</span>
+                        <span class="font-medium">Mes annonces</span>
+                    </a>
+                    <a href="mes-favoris.html" class="flex items-center gap-3 px-4 py-3 text-white bg-primary rounded-lg">
+                        <span class="material-symbols-outlined">favorite</span>
+                        <span class="font-medium">Mes favoris</span>
+                    </a>
+                    <a href="messages.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <span class="material-symbols-outlined">chat_bubble</span>
+                        <span class="font-medium">Messages</span>
+                    </a>
+                    <a href="edit-profile.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                        <span class="material-symbols-outlined">person</span>
+                        <span class="font-medium">Mon profil</span>
+                    </a>
+                    <div class="border-t border-gray-200 my-4"></div>
+                    <button id="sidebarLogoutBtn" class="w-full flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg text-left">
+                        <span class="material-symbols-outlined">logout</span>
+                        <span class="font-medium">Déconnexion</span>
+                    </button>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8">
+            <!-- Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Mes Favoris</h1>
+                <p class="text-gray-600">Annonces que vous avez sauvegardées</p>
+            </div>
+
+            <!-- Favorites Grid -->
+            <div id="favoritesContainer" class="grid grid-cols-1 gap-6">
+                <div class="flex items-center justify-center py-12">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-6 max-w-md mx-4">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Retirer des favoris ?</h3>
+            <p class="text-gray-600 mb-6">Voulez-vous vraiment retirer cette annonce de vos favoris ?</p>
+            <div class="flex justify-end space-x-4">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">
+                    Annuler
+                </button>
+                <button id="confirmButton" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                    Retirer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module">
+        import { favoritesService, profilesService } from '../src/lib/index.js';
+        import { getSupabase } from '../src/config/supabase.js';
+
+        const supabase = getSupabase();
+        let user = null;
+        (async () => {
+            const { data: { session } } = await supabase.auth.getSession();
+            user = session?.user;
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            await loadProfile();
+            await loadFavorites();
+        })();
+
+        let currentAdId = null;
+
+        // Load profile
+        async function loadProfile() {
+            const { profile } = await profilesService.getCurrentProfile();
+            if (profile) {
+                document.getElementById('userName').textContent = profile.full_name || 'Utilisateur';
+                document.getElementById('userEmail').textContent = user.email;
+                const avatarUrl = profile.avatar_url || 'https://via.placeholder.com/56';
+                document.getElementById('sidebarAvatar').src = avatarUrl;
+            }
+        }
+
+        // Load favorites
+        async function loadFavorites() {
+            const container = document.getElementById('favoritesContainer');
+            
+            try {
+                const { favorites } = await favoritesService.getUserFavorites();
+                
+                if (favorites.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-span-full text-center py-12">
+                            <span class="material-symbols-outlined text-6xl text-gray-300 mb-4">favorite</span>
+                            <p class="text-gray-500 mb-4">Aucun favori trouvé</p>
+                            <a href="home.html" class="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-green-700">
+                                <span class="material-symbols-outlined">search</span>
+                                Parcourir les annonces
+                            </a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Display favorites
+                container.innerHTML = favorites.map(fav => createFavoriteCard(fav)).join('');
+
+            } catch (error) {
+                console.error('Error loading favorites:', error);
+                container.innerHTML = `
+                    <div class="text-center py-12 text-red-600">
+                        <p>Erreur lors du chargement des favoris</p>
+                    </div>
+                `;
+            }
+        }
+
+        function createFavoriteCard(favorite) {
+            const ad = favorite.ad;
+            const price = ad.price ? `${parseInt(ad.price).toLocaleString()} FCFA` : 'Prix non spécifié';
+            const image = ad.images && ad.images.length > 0 ? ad.images[0] : 'https://via.placeholder.com/400x300';
+            const categoryName = ad.category?.name || 'Non spécifiée';
+            const statusConfig = {
+                active: { color: 'bg-green-100 text-green-700', label: 'Actif' },
+                draft: { color: 'bg-gray-100 text-gray-700', label: 'Brouillon' },
+                sold: { color: 'bg-blue-100 text-blue-700', label: 'Vendu' }
+            };
+            const status = statusConfig[ad.status];
+
+            return `
+                <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden">
+                    <div class="flex gap-4 p-4">
+                        <div class="w-40 h-32 flex-shrink-0">
+                            <img src="${image}" alt="${ad.title}" class="w-full h-full object-cover rounded-lg">
+                        </div>
+                        <div class="flex-1 flex flex-col">
+                            <div class="flex items-start justify-between mb-2">
+                                <div class="flex-1">
+                                    <span class="inline-block px-2 py-1 text-xs font-medium ${status.color} rounded mb-2">
+                                        ${status.label}
+                                    </span>
+                                    <h3 class="font-semibold text-lg text-gray-900 mb-1">${ad.title}</h3>
+                                    <p class="text-sm text-gray-500 mb-2">
+                                        <span class="material-symbols-outlined text-sm inline-block align-middle">category</span>
+                                        ${categoryName}
+                                    </p>
+                                </div>
+                                <button onclick="confirmRemoveFavorite('${ad.id}')" class="text-red-500 hover:text-red-600">
+                                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">favorite</span>
+                                </button>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">${ad.description}</p>
+                            <div class="mt-auto flex items-center justify-between">
+                                <div>
+                                    <p class="text-2xl font-bold text-primary">${price}</p>
+                                    <p class="text-sm text-gray-500">
+                                        <span class="material-symbols-outlined text-sm inline-block align-middle">location_on</span>
+                                        ${ad.location}
+                                    </p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <a href="ad-detail.html?id=${ad.id}" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-green-700 font-medium text-sm">
+                                        Voir détails
+                                    </a>
+                                    ${ad.status === 'active' ? `
+                                        <a href="messages.html?ad=${ad.id}" class="px-4 py-2 bg-secondary text-white rounded-lg hover:bg-orange-600 font-medium text-sm">
+                                            Contacter
+                                        </a>
+                                    ` : ''}
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-2">
+                                Ajouté le ${new Date(favorite.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Remove favorite
+        window.confirmRemoveFavorite = function(adId) {
+            currentAdId = adId;
+            const modal = document.getElementById('confirmModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeConfirmModal = function() {
+            const modal = document.getElementById('confirmModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            currentAdId = null;
+        };
+
+        document.getElementById('confirmButton').addEventListener('click', async () => {
+            if (!currentAdId) return;
+
+            try {
+                const result = await favoritesService.removeFavorite(currentAdId);
+                if (result.success) {
+                    window.closeConfirmModal();
+                    await loadFavorites();
+                } else {
+                    alert('Erreur lors de la suppression: ' + result.error);
+                }
+            } catch (err) {
+                console.error('Error removing favorite:', err);
+                alert('Erreur lors de la suppression');
+            }
+        });
+
+        // Logout handlers
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            await supabase.auth.signOut();
+            window.location.href = 'login.html';
+        });
+
+        document.getElementById('sidebarLogoutBtn').addEventListener('click', async () => {
+            await supabase.auth.signOut();
+            window.location.href = 'login.html';
+        });
+
+    </script>
+</body>
+</html>

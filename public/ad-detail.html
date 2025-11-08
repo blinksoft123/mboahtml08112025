@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de l'annonce - MBOA PLACE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: '#006B50', secondary: '#FF7A00' }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/messaging.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="/home.html" class="flex items-center">
+                        <span class="text-2xl font-bold text-blue-600">MBOA PLACE</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="publish-ad.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                        Publier une annonce
+                    </a>
+                    <a href="messages.html" class="relative text-gray-600 hover:text-blue-600">
+                        <i class="fas fa-envelope text-xl"></i>
+                        <span id="unread-badge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden"></span>
+                    </a>
+                    <a href="dashboard.html" class="text-gray-600 hover:text-blue-600">
+                        <i class="fas fa-user-circle text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Loading State -->
+    <div id="loading" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+        <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-600 mx-auto"></div>
+        <p class="text-gray-600 mt-4">Chargement de l'annonce...</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="error" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center hidden">
+        <i class="fas fa-exclamation-circle text-red-500 text-6xl mb-4"></i>
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">Annonce introuvable</h2>
+        <p class="text-gray-600 mb-6" id="error-message">Cette annonce n'existe pas ou a été supprimée.</p>
+                        <a href="home.html" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">
+            Retour à l'accueil
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div id="content" class="hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Breadcrumb -->
+            <nav class="flex mb-6" id="breadcrumb">
+                    <a href="home.html" class="text-blue-600 hover:text-blue-700">Accueil</a>
+                <span class="mx-2 text-gray-500">/</span>
+                <span class="text-gray-500" id="breadcrumb-category">Chargement...</span>
+                <span class="mx-2 text-gray-500">/</span>
+                <span class="text-gray-700 font-medium" id="breadcrumb-title">Chargement...</span>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Column: Images and Details -->
+                <div class="lg:col-span-2">
+                    <!-- Main Image -->
+                    <div class="bg-white rounded-lg shadow-sm overflow-hidden mb-6">
+                        <div id="main-image" class="w-full h-96 bg-gray-200 flex items-center justify-center">
+                            <i class="fas fa-image text-gray-400 text-6xl"></i>
+                        </div>
+                    </div>
+
+                    <!-- Thumbnail Gallery -->
+                    <div id="thumbnails" class="grid grid-cols-5 gap-4 mb-6">
+                        <!-- Thumbnails will be inserted here -->
+                    </div>
+
+                    <!-- Ad Details Card -->
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span id="status-badge" class="px-3 py-1 text-sm font-semibold rounded-full"></span>
+                            <span id="created-date" class="text-sm text-gray-500"></span>
+                        </div>
+                        
+                        <h1 id="ad-title" class="text-3xl font-bold text-gray-900 mb-4">Chargement...</h1>
+                        <p id="ad-price" class="text-4xl font-bold text-blue-600 mb-6">---</p>
+
+                        <div class="border-t border-gray-200 pt-6">
+                            <h2 class="text-xl font-bold text-gray-900 mb-4">Description</h2>
+                            <p id="ad-description" class="text-gray-700 leading-relaxed whitespace-pre-line"></p>
+                        </div>
+
+                        <div class="border-t border-gray-200 pt-6 mt-6">
+                            <h2 class="text-xl font-bold text-gray-900 mb-4">Détails</h2>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-sm text-gray-500">Catégorie</p>
+                                    <p id="ad-category" class="font-semibold text-gray-900">---</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">État</p>
+                                    <p id="ad-condition" class="font-semibold text-gray-900">---</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Localisation</p>
+                                    <p id="ad-location" class="font-semibold text-gray-900">
+                                        <i class="fas fa-map-marker-alt text-blue-600"></i> <span id="location-text">---</span>
+                                    </p>
+                                </div>
+                                <div id="phone-container" class="hidden">
+                                    <p class="text-sm text-gray-500">Téléphone</p>
+                                    <p id="ad-phone" class="font-semibold text-gray-900">---</p>
+                                </div>
+                                <div id="whatsapp-container" class="hidden">
+                                    <p class="text-sm text-gray-500">WhatsApp</p>
+                                    <p id="ad-whatsapp" class="font-semibold text-gray-900">
+                                        <i class="fab fa-whatsapp text-green-600"></i> <span id="whatsapp-text">---</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Seller Info and Actions -->
+                <div class="lg:col-span-1">
+                    <!-- Seller Info Card -->
+                    <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                        <div class="text-center">
+                            <img id="seller-avatar" src="https://via.placeholder.com/100" alt="Vendeur" 
+                                 class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-blue-100">
+                            <h3 id="seller-name" class="text-xl font-bold text-gray-900 mb-2">Chargement...</h3>
+                            <p id="seller-member-since" class="text-sm text-gray-500 mb-4">Membre depuis ---</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons Card -->
+                    <div class="bg-white rounded-lg shadow-sm p-6 sticky top-24">
+                        <button id="contact-seller" 
+                                class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-green-700 mb-4 flex items-center justify-center">
+                            <i class="fas fa-comment-dots mr-2"></i> Envoyer un message
+                        </button>
+                        
+                        <div class="flex space-x-4">
+                            <button id="favorite-button" 
+                                    class="flex-1 border border-gray-300 py-3 rounded-lg hover:bg-gray-50 flex items-center justify-center">
+                                <i class="far fa-heart mr-2"></i> Favoris
+                            </button>
+                            <button id="share-button" 
+                                    class="flex-1 border border-gray-300 py-3 rounded-lg hover:bg-gray-50 flex items-center justify-center">
+                                <i class="fas fa-share-alt mr-2"></i> Partager
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div id="messageModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+      <div class="bg-white rounded-xl shadow-xl w-full max-w-lg mx-4 overflow-hidden">
+        <div class="flex items-center justify-between px-6 py-4 border-b">
+          <h3 class="text-lg font-bold">Envoyer un message</h3>
+          <button id="closeMessageModal" class="text-gray-500 hover:text-gray-700">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="p-6">
+          <label for="initialMessage" class="block text-sm font-medium text-gray-700 mb-2">Votre message</label>
+          <textarea id="initialMessage" rows="4" maxlength="1000" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Bonjour, je suis intéressé(e) par votre annonce..."></textarea>
+          <div class="flex items-center justify-end gap-3 mt-4">
+            <button id="cancelMessageBtn" class="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">Annuler</button>
+            <button id="sendMessageBtn" class="px-5 py-2 bg-primary text-white rounded-lg hover:bg-green-700">Envoyer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module">
+        import { getSupabase, adsService, favoritesService, profilesService, messagingService } from '../src/lib/index.js';
+
+        const supabase = getSupabase();
+        let currentAd = null;
+        let currentUser = null;
+        let isFavorite = false;
+
+        // Initialize unread messages badge
+        async function initUnreadBadge() {
+            try {
+                messagingService.init();
+                const count = await messagingService.getUnreadCount();
+                updateUnreadBadge(count);
+                messagingService.addEventListener('unreadCountUpdate', (c) => updateUnreadBadge(c));
+            } catch (e) {
+                // ignore
+            }
+        }
+        initUnreadBadge();
+
+        function updateUnreadBadge(count) {
+            const badge = document.getElementById('unread-badge');
+            if (!badge) return;
+            if (count > 0) {
+                badge.textContent = count > 99 ? '99+' : count;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // Initialize user and load ad
+        (async () => {
+            const { data: { session } } = await supabase.auth.getSession();
+            currentUser = session?.user;
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const adId = urlParams.get('id');
+            if (!adId) {
+                showError('Aucun identifiant d\'annonce fourni.');
+                return;
+            }
+            await loadAd(adId);
+        })();
+
+        async function loadAd(adId) {
+            try {
+                adsService.init?.();
+                const result = await adsService.getAdById(adId);
+                if (!result.success) {
+                    showError(result.error);
+                    return;
+                }
+                currentAd = result.ad;
+                // Check if ad is in favorites
+                if (currentUser) {
+                    favoritesService.init?.();
+                    const favResult = await favoritesService.isFavorited(adId);
+                    isFavorite = favResult.isFavorited;
+                }
+                displayAd(currentAd);
+            } catch (err) {
+                console.error('Error loading ad:', err);
+                showError('Erreur lors du chargement de l\'annonce');
+            }
+        }
+
+        function displayAd(ad) {
+            const loading = document.getElementById('loading');
+            const content = document.getElementById('content');
+            loading.classList.add('hidden');
+            content.classList.remove('hidden');
+            document.title = `${ad.title} - MBOA PLACE`;
+            document.getElementById('breadcrumb-category').textContent = ad.category?.name || 'Catégorie';
+            document.getElementById('breadcrumb-title').textContent = ad.title;
+            if (ad.images && ad.images.length > 0) {
+                const mainImage = document.getElementById('main-image');
+                mainImage.innerHTML = `<img src="${ad.images[0]}" alt="${ad.title}" class=\"w-full h-full object-cover\">`;
+                mainImage.onclick = () => window.open(ad.images[0], '_blank');
+                const thumbnails = document.getElementById('thumbnails');
+                thumbnails.innerHTML = ad.images.map((img, index) => `
+                    <div class="cursor-pointer border-2 ${index === 0 ? 'border-blue-600' : 'border-gray-200'} rounded-lg overflow-hidden hover:border-blue-600">
+                        <img src="${img}" alt="Image ${index + 1}" class="w-full h-full object-cover aspect-square"
+                             onclick="document.getElementById('main-image').innerHTML = '<img src=\\\"${img}\\\" alt=\\\"${ad.title}\\\" class=\\\"w-full h-full object-cover\\\">'; 
+                                      document.querySelectorAll('#thumbnails > div').forEach(d => d.classList.replace('border-blue-600', 'border-gray-200')); 
+                                      this.parentElement.classList.replace('border-gray-200', 'border-blue-600');">
+                    </div>
+                `).join('');
+            }
+            const statusBadge = document.getElementById('status-badge');
+            const statusConfig = {
+                active: { class: 'bg-green-100 text-green-700', label: 'Actif' },
+                draft: { class: 'bg-gray-100 text-gray-700', label: 'Brouillon' },
+                sold: { class: 'bg-blue-100 text-blue-700', label: 'Vendu' }
+            };
+            const status = statusConfig[ad.status];
+            statusBadge.className = `px-3 py-1 text-sm font-semibold rounded-full ${status.class}`;
+            statusBadge.textContent = status.label;
+            document.getElementById('created-date').textContent = `Publié le ${new Date(ad.created_at).toLocaleDateString('fr-FR')}`;
+            document.getElementById('ad-title').textContent = ad.title;
+            document.getElementById('ad-price').textContent = ad.price ? `${parseInt(ad.price).toLocaleString()} FCFA` : 'Prix non spécifié';
+            document.getElementById('ad-description').textContent = ad.description;
+            document.getElementById('ad-category').textContent = ad.category?.name || 'Non spécifiée';
+            const conditionLabels = { new: 'Neuf', like_new: 'Comme neuf', good: 'Bon état', fair: 'État moyen', poor: 'Mauvais état' };
+            document.getElementById('ad-condition').textContent = conditionLabels[ad.condition] || 'Non spécifié';
+            document.getElementById('location-text').textContent = ad.location || 'Non spécifiée';
+            if (ad.contact_phone) {
+                document.getElementById('phone-container').classList.remove('hidden');
+                document.getElementById('ad-phone').textContent = ad.contact_phone;
+            }
+            if (ad.contact_whatsapp) {
+                document.getElementById('whatsapp-container').classList.remove('hidden');
+                document.getElementById('whatsapp-text').textContent = ad.contact_whatsapp;
+            }
+            if (ad.user) {
+                const seller = ad.user;
+                const avatar = seller.avatar_url || '/api/placeholder/100/100';
+                document.getElementById('seller-avatar').src = avatar;
+                document.getElementById('seller-name').textContent = seller.full_name || 'Utilisateur';
+                document.getElementById('seller-member-since').textContent = `Membre depuis ${new Date(seller.created_at).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}`;
+            }
+            updateFavoriteButton();
+        }
+
+        function updateFavoriteButton() {
+            const btn = document.getElementById('favorite-button');
+            if (isFavorite) {
+                btn.innerHTML = '<i class="fas fa-heart text-red-500 mr-2"></i> Ajouté';
+                btn.classList.add('bg-red-50', 'border-red-300');
+            } else {
+                btn.innerHTML = '<i class="far fa-heart mr-2"></i> Favoris';
+                btn.classList.remove('bg-red-50', 'border-red-300');
+            }
+        }
+
+        function showError(message) {
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('error').classList.remove('hidden');
+            document.getElementById('error-message').textContent = message;
+        }
+
+        // Message modal helpers
+        function openMessageModal() {
+            const modal = document.getElementById('messageModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('initialMessage').focus();
+        }
+        function closeMessageModal() {
+            const modal = document.getElementById('messageModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Event Listeners
+        document.getElementById('contact-seller').addEventListener('click', () => {
+            if (!currentUser) {
+                window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+                return;
+            }
+            openMessageModal();
+        });
+        document.getElementById('closeMessageModal').addEventListener('click', closeMessageModal);
+        document.getElementById('cancelMessageBtn').addEventListener('click', closeMessageModal);
+        document.getElementById('messageModal').addEventListener('click', (e) => {
+            if (e.target.id === 'messageModal') closeMessageModal();
+        });
+        document.getElementById('sendMessageBtn').addEventListener('click', async () => {
+            try {
+                if (!currentUser) {
+                    window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+                    return;
+                }
+                const textarea = document.getElementById('initialMessage');
+                const content = textarea.value.trim();
+                if (!content || !currentAd) return;
+                const btn = document.getElementById('sendMessageBtn');
+                btn.disabled = true;
+                btn.classList.add('opacity-70');
+
+                // Create conversation and send first message
+                messagingService.init?.();
+                const conv = await messagingService.getOrCreateConversation(currentAd.id, currentAd.user_id);
+                const convId = conv.id || conv.conversation_id || conv.uuid;
+                if (convId) {
+                    await messagingService.sendMessage(convId, content);
+                }
+                closeMessageModal();
+                // Redirect to messages page focused on the ad's conversation
+                window.location.href = `messages.html?ad=${currentAd.id}`;
+            } catch (err) {
+                console.error('Error sending message:', err);
+                alert('Erreur lors de l\'envoi du message');
+            } finally {
+                const btn = document.getElementById('sendMessageBtn');
+                btn.disabled = false;
+                btn.classList.remove('opacity-70');
+            }
+        });
+
+        document.getElementById('favorite-button').addEventListener('click', async () => {
+            if (!currentUser) {
+                window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+                return;
+            }
+            try {
+                favoritesService.init?.();
+                if (isFavorite) {
+                    const result = await favoritesService.removeFavorite(currentAd.id);
+                    if (result.success) {
+                        isFavorite = false;
+                        updateFavoriteButton();
+                    }
+                } else {
+                    const result = await favoritesService.addFavorite(currentAd.id);
+                    if (result.success) {
+                        isFavorite = true;
+                        updateFavoriteButton();
+                    }
+                }
+            } catch (err) {
+                alert('Erreur lors de la modification des favoris');
+            }
+        });
+
+        document.getElementById('share-button').addEventListener('click', () => {
+            if (navigator.share) {
+                navigator.share({ title: currentAd.title, text: currentAd.description, url: window.location.href }).catch(()=>{});
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                const btn = document.getElementById('share-button');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check mr-2"></i> Copié!';
+                setTimeout(() => { btn.innerHTML = originalText; }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publier une Annonce - MBOA PLACE</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#006B50',
+                        secondary: '#FF7A00',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#FFFBF5]">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="home.html" class="text-2xl font-bold text-primary">MBOA PLACE</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="home.html" class="text-gray-700 hover:text-primary">Accueil</a>
+                    <a href="listings.html" class="text-gray-700 hover:text-primary">Annonces</a>
+                    <a href="messaging.html" class="text-gray-700 hover:text-primary">Messages</a>
+                    <a href="dashboard.html" class="text-gray-700 hover:text-primary">Tableau de bord</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="publish-ad.html" class="bg-secondary text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-600">
+                        Publier une annonce
+                    </a>
+                    <a href="profile.html">
+                        <img src="https://via.placeholder.com/40" alt="Profile" class="w-10 h-10 rounded-full">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Publier une Annonce</h1>
+            <p class="text-gray-600">Partagez votre annonce avec la communauté MBOA PLACE</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex-1">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-semibold">
+                            1
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-semibold text-primary">Catégorie et Titre</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 h-1 bg-gray-200 mx-4"></div>
+                <div class="flex-1">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-200 text-gray-600 rounded-full flex items-center justify-center font-semibold">
+                            2
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-semibold text-gray-400">Détails</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 h-1 bg-gray-200 mx-4"></div>
+                <div class="flex-1">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-200 text-gray-600 rounded-full flex items-center justify-center font-semibold">
+                            3
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-semibold text-gray-400">Localisation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <div class="bg-white rounded-xl shadow-sm p-8">
+            <form>
+                <!-- Category -->
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Catégorie <span class="text-red-500">*</span>
+                    </label>
+                    <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="">Sélectionnez une catégorie</option>
+                        <option value="immobilier">Immobilier</option>
+                        <option value="emplois">Emplois</option>
+                        <option value="vehicules">Véhicules</option>
+                        <option value="electronique">Électronique</option>
+                        <option value="mode">Mode</option>
+                        <option value="maison">Maison</option>
+                        <option value="evenements">Événements</option>
+                        <option value="a-vendre">À vendre</option>
+                        <option value="formation">Formation</option>
+                        <option value="sante-beaute">Santé & Beauté</option>
+                        <option value="animaux">Animaux</option>
+                    </select>
+                </div>
+
+                <!-- Subcategory -->
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Sous-catégorie <span class="text-red-500">*</span>
+                    </label>
+                    <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="">Sélectionnez une sous-catégorie</option>
+                        <option value="appartements">Appartements</option>
+                        <option value="maisons">Maisons</option>
+                        <option value="terrains">Terrains</option>
+                        <option value="bureaux">Bureaux</option>
+                        <option value="commerces">Commerces</option>
+                    </select>
+                </div>
+
+                <!-- Ad Title -->
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Titre de l'annonce <span class="text-red-500">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        placeholder="Ex: Appartement F3 meublé à Bonapriso"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                    >
+                    <p class="text-sm text-gray-500 mt-2">0/100 caractères</p>
+                </div>
+
+                <!-- Condition -->
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        État <span class="text-red-500">*</span>
+                    </label>
+                    <div class="flex gap-4">
+                        <label class="flex items-center">
+                            <input type="radio" name="condition" value="new" class="mr-2 text-primary focus:ring-primary">
+                            <span>Neuf</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="condition" value="used" class="mr-2 text-primary focus:ring-primary">
+                            <span>Occasion</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Price -->
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Prix <span class="text-red-500">*</span>
+                    </label>
+                    <div class="flex gap-4">
+                        <input 
+                            type="number" 
+                            placeholder="Entrez le prix"
+                            class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                        >
+                        <select class="w-32 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="XAF">XAF</option>
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                        </select>
+                    </div>
+                    <label class="flex items-center mt-3">
+                        <input type="checkbox" class="mr-2 text-primary focus:ring-primary">
+                        <span class="text-sm text-gray-600">Prix négociable</span>
+                    </label>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Description <span class="text-red-500">*</span>
+                    </label>
+                    <textarea 
+                        rows="6" 
+                        placeholder="Décrivez votre article en détail..."
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                    ></textarea>
+                    <p class="text-sm text-gray-500 mt-2">0/1000 caractères</p>
+                </div>
+
+                <!-- Images Upload -->
+                <div class="mb-8">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Photos <span class="text-red-500">*</span>
+                    </label>
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-primary transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-5xl text-gray-400 mb-2">
+                            cloud_upload
+                        </span>
+                        <p class="text-gray-600 mb-1">Cliquez pour télécharger ou glissez-déposez</p>
+                        <p class="text-sm text-gray-500">PNG, JPG jusqu'à 5MB (max 8 photos)</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex justify-between items-center pt-6 border-t border-gray-200">
+                    <button type="button" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium">
+                        Enregistrer comme brouillon
+                    </button>
+                    <button type="submit" class="px-8 py-3 bg-primary text-white rounded-lg hover:bg-green-700 font-medium flex items-center gap-2">
+                        Continuer vers les détails
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+    </div>
+    
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Dashboard Authentication -->
+    <script src="js/dashboard-auth.js"></script>
+</body>
+</html>
+
+        <!-- Tips Card -->
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-6 mt-6">
+            <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-blue-600 text-2xl">
+                    lightbulb
+                </span>
+                <div>
+                    <h3 class="font-semibold text-blue-900 mb-2">Conseils pour une bonne annonce</h3>
+                    <ul class="text-sm text-blue-800 space-y-1">
+                        <li>• Utilisez des photos de haute qualité</li>
+                        <li>• Soyez précis dans la description</li>
+                        <li>• Indiquez un prix juste et réaliste</li>
+                        <li>• Mentionnez l'état exact de l'article</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a1a1a] text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">MBOA PLACE</h3>
+                    <p class="text-gray-400 text-sm">Votre marketplace communautaire de confiance au Cameroun.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Liens rapides</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="home.html" class="hover:text-white">Accueil</a></li>
+                        <li><a href="listings.html" class="hover:text-white">Annonces</a></li>
+                        <li><a href="publish-ad.html" class="hover:text-white">Publier</a></li>
+                        <li><a href="dashboard.html" class="hover:text-white">Tableau de bord</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">Centre d'aide</a></li>
+                        <li><a href="#" class="hover:text-white">Nous contacter</a></li>
+                        <li><a href="#" class="hover:text-white">Signaler</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Légal</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">Conditions d'utilisation</a></li>
+                        <li><a href="#" class="hover:text-white">Politique de confidentialité</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2024 MBOA PLACE. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

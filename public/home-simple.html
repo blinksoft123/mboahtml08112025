@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html class="light" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MBOA PLACE - La place des Africains d'ici et d'ailleurs</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#006B50",
+            "secondary": "#FF7A00",
+          }
+        }
+      }
+    }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24
+  }
+  /* Animation anti-freeze */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  body {
+    animation: fadeIn 0.3s ease-in;
+  }
+</style>
+</head>
+<body class="bg-gray-50">
+<!-- Loading indicator (disparaît une fois la page chargée) -->
+<div id="loading-screen" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 9999; justify-content: center; align-items: center;">
+  <div class="text-center">
+    <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-primary mx-auto"></div>
+    <p class="mt-4 text-gray-600">Chargement...</p>
+  </div>
+</div>
+
+<div class="relative flex min-h-screen w-full flex-col">
+<div class="layout-container flex h-full grow flex-col">
+
+<!-- TopNavBar -->
+<div class="w-full bg-white/80 backdrop-blur-sm sticky top-0 z-50 border-b border-gray-200">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<header class="flex items-center justify-between py-4">
+  <!-- Logo -->
+  <div class="flex items-center gap-3">
+    <span class="material-symbols-outlined text-primary text-3xl">hub</span>
+    <h2 class="text-gray-900 text-xl font-bold">MBOA PLACE</h2>
+  </div>
+  
+  <!-- Navigation Desktop -->
+  <nav class="hidden lg:flex items-center gap-6">
+    <a class="text-sm font-medium hover:text-primary transition-colors" href="home.html">Accueil</a>
+    <a class="text-sm font-medium hover:text-primary transition-colors" href="listings.html">Catégories</a>
+    <a class="text-sm font-medium hover:text-primary transition-colors" href="#how-it-works">Comment ça marche</a>
+  </nav>
+  
+  <!-- Actions -->
+  <div class="flex items-center gap-3">
+    <a href="login.html" class="hidden md:flex px-5 h-10 bg-secondary text-white text-sm font-bold rounded-lg hover:bg-secondary/90 transition-colors items-center">
+      Publier une annonce
+    </a>
+    <a href="login.html" class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors">
+      <span class="material-symbols-outlined">person</span>
+    </a>
+  </div>
+</header>
+</div>
+</div>
+
+<main class="w-full">
+<!-- Hero Section -->
+<section class="w-full py-16 md:py-24 bg-gradient-to-br from-primary to-green-700">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="text-center text-white">
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+      La place des Africains d'ici et d'ailleurs
+    </h1>
+    <p class="text-xl md:text-2xl mb-8 text-gray-100">
+      Échangez, vendez et connectez-vous avec la communauté
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <a href="login.html" class="px-8 py-4 bg-secondary text-white font-bold rounded-lg hover:bg-secondary/90 transition-transform transform hover:scale-105">
+        Publier une annonce
+      </a>
+      <a href="listings.html" class="px-8 py-4 bg-white text-primary font-bold rounded-lg hover:bg-gray-100 transition-colors">
+        Rechercher
+      </a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Categories Grid -->
+<section class="w-full py-16 md:py-20 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <h2 class="text-3xl font-bold text-center mb-10">Parcourir par catégorie</h2>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
+    
+    <a href="listings.html?category=immobilier" class="flex flex-col items-center gap-3 rounded-lg border border-gray-200 bg-white p-6 hover:shadow-lg hover:-translate-y-1 transition-all">
+      <span class="material-symbols-outlined text-primary text-4xl">real_estate_agent</span>
+      <h3 class="text-base font-bold">Immobilier</h3>
+    </a>
+    
+    <a href="listings.html?category=emplois" class="flex flex-col items-center gap-3 rounded-lg border border-gray-200 bg-white p-6 hover:shadow-lg hover:-translate-y-1 transition-all">
+      <span class="material-symbols-outlined text-primary text-4xl">work</span>
+      <h3 class="text-base font-bold">Emplois</h3>
+    </a>
+    
+    <a href="listings.html?category=vehicules" class="flex flex-col items-center gap-3 rounded-lg border border-gray-200 bg-white p-6 hover:shadow-lg hover:-translate-y-1 transition-all">
+      <span class="material-symbols-outlined text-primary text-4xl">directions_car</span>
+      <h3 class="text-base font-bold">Véhicules</h3>
+    </a>
+    
+    <a href="listings.html?category=services" class="flex flex-col items-center gap-3 rounded-lg border border-gray-200 bg-white p-6 hover:shadow-lg hover:-translate-y-1 transition-all">
+      <span class="material-symbols-outlined text-primary text-4xl">build</span>
+      <h3 class="text-base font-bold">Services</h3>
+    </a>
+    
+    <a href="listings.html?category=electronique" class="flex flex-col items-center gap-3 rounded-lg border border-gray-200 bg-white p-6 hover:shadow-lg hover:-translate-y-1 transition-all">
+      <span class="material-symbols-outlined text-primary text-4xl">devices</span>
+      <h3 class="text-base font-bold">Électronique</h3>
+    </a>
+    
+    <a href="listings.html?category=mode" class="flex flex-col items-center gap-3 rounded-lg border border-gray-200 bg-white p-6 hover:shadow-lg hover:-translate-y-1 transition-all">
+      <span class="material-symbols-outlined text-primary text-4xl">checkroom</span>
+      <h3 class="text-base font-bold">Mode</h3>
+    </a>
+    
+  </div>
+</div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="w-full py-16 md:py-20 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <h2 class="text-3xl font-bold text-center mb-12">Comment ça marche</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+    
+    <div class="flex flex-col items-center text-center">
+      <div class="flex items-center justify-center h-20 w-20 rounded-full bg-primary/10 mb-5">
+        <span class="material-symbols-outlined text-primary text-4xl">edit_square</span>
+      </div>
+      <h3 class="text-xl font-bold mb-2">1. Créez votre annonce</h3>
+      <p class="text-gray-600">Publiez facilement votre article avec photos et description en quelques minutes.</p>
+    </div>
+    
+    <div class="flex flex-col items-center text-center">
+      <div class="flex items-center justify-center h-20 w-20 rounded-full bg-primary/10 mb-5">
+        <span class="material-symbols-outlined text-primary text-4xl">group</span>
+      </div>
+      <h3 class="text-xl font-bold mb-2">2. Connectez-vous</h3>
+      <p class="text-gray-600">Communiquez en toute sécurité avec les membres intéressés de la communauté.</p>
+    </div>
+    
+    <div class="flex flex-col items-center text-center">
+      <div class="flex items-center justify-center h-20 w-20 rounded-full bg-primary/10 mb-5">
+        <span class="material-symbols-outlined text-primary text-4xl">local_shipping</span>
+      </div>
+      <h3 class="text-xl font-bold mb-2">3. Réalisez l'échange</h3>
+      <p class="text-gray-600">Organisez une rencontre et finalisez votre transaction en toute confiance.</p>
+    </div>
+    
+  </div>
+</div>
+</section>
+
+<!-- CTA Banner -->
+<section class="w-full py-16 md:py-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="bg-primary rounded-lg p-10 md:p-16 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+      Prêt à rejoindre la communauté?
+    </h2>
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <a href="login.html" class="px-8 py-4 bg-secondary text-white font-bold rounded-lg hover:bg-secondary/90 transition-colors">
+        Publier une annonce
+      </a>
+      <a href="register.html" class="px-8 py-4 bg-white text-primary font-bold rounded-lg hover:bg-gray-100 transition-colors">
+        Créer un compte gratuit
+      </a>
+    </div>
+  </div>
+</div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="w-full bg-primary text-white mt-auto">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+    <div class="col-span-2">
+      <h2 class="text-xl font-bold">MBOA PLACE</h2>
+      <p class="mt-2 text-sm text-gray-200">La place de marché pour les Africains, par les Africains.</p>
+    </div>
+    <div>
+      <h3 class="font-bold mb-4">Liens rapides</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a class="hover:text-gray-200" href="listings.html">Parcourir</a></li>
+        <li><a class="hover:text-gray-200" href="login.html">Se connecter</a></li>
+        <li><a class="hover:text-gray-200" href="register.html">S'inscrire</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-bold mb-4">Légal</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a class="hover:text-gray-200" href="#">Conditions</a></li>
+        <li><a class="hover:text-gray-200" href="#">Confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mt-8 pt-8 border-t border-white/20 text-center text-sm">
+    <p>© 2024 MBOA PLACE. Tous droits réservés.</p>
+  </div>
+</div>
+</footer>
+
+</div>
+</div>
+
+<!-- JavaScript minimal - Sans Supabase pour éviter les boucles -->
+<script>
+(function() {
+  'use strict';
+  
+  console.log('✅ MBOA PLACE - Page chargée avec succès');
+  
+  // Cacher l'écran de chargement
+  window.addEventListener('load', function() {
+    const loadingScreen = document.getElementById('loading-screen');
+    if (loadingScreen) {
+      loadingScreen.style.display = 'none';
+    }
+    console.log('✅ Page entièrement chargée');
+  });
+  
+  // Gestion erreurs
+  window.addEventListener('error', function(e) {
+    console.error('❌ Erreur détectée:', e.message);
+  });
+  
+  // Smooth scroll pour les ancres
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+  
+  console.log('✅ Tous les scripts initialisés');
+})();
+</script>
+
+</body>
+</html>

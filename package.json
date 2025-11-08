@@ -1,0 +1,46 @@
+{
+  "name": "mboa-place",
+  "version": "1.0.0",
+  "description": "Marketplace platform for Cameroon - Buy and sell locally",
+  "type": "module",
+  "scripts": {
+    "dev": "node build.js && vite",
+    "build": "node build.js && vite build",
+    "preview": "vite preview",
+    "serve": "node build.js && http-server public -p 5500",
+    "build:js": "node build.js",
+    "lint": "eslint . --ext .js",
+    "lint:fix": "eslint . --ext .js --fix",
+    "format": "prettier --write \"**/*.{js,json,html,css,md}\"",
+    "supabase:start": "npx supabase start",
+    "supabase:stop": "npx supabase stop",
+    "supabase:status": "npx supabase status",
+    "supabase:reset": "npx supabase db reset",
+    "supabase:push": "npx supabase db push",
+    "supabase:pull": "npx supabase db pull",
+    "supabase:types": "npx supabase gen types typescript --local > src/types/supabase.ts",
+    "test:e2e": "cypress open",
+    "test:e2e:headless": "cypress run",
+    "test:e2e:report": "cypress run --reporter html",
+    "test:e2e:ci": "cypress run --headless --browser chrome"
+  },
+  "keywords": [
+    "marketplace",
+    "cameroon",
+    "classifieds",
+    "e-commerce"
+  ],
+  "author": "MBOA PLACE Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "eslint": "^8.56.0",
+    "http-server": "^14.1.1",
+    "prettier": "^3.1.1",
+    "vite": "^5.0.11"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MBOA PLACE</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { primary: '#006B50', secondary: '#FF7A00' } } }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="home.html" class="text-2xl font-bold text-primary">MBOA ADMIN</a>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="search" placeholder="Rechercher..." class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <button data-auth="logout" class="flex items-center gap-2 text-red-600 hover:text-red-700">
+                        <span class="material-symbols-outlined">logout</span>
+                        <span>Déconnexion</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white min-h-screen shadow-sm sticky top-16">
+            <nav class="p-6 space-y-2">
+                <a href="#" data-tab="dashboard" class="flex items-center gap-3 px-4 py-3 text-white bg-primary rounded-lg">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="#" data-tab="users" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                    <span class="material-symbols-outlined">people</span>
+                    <span class="font-medium">Utilisateurs</span>
+                </a>
+                <a href="#" data-tab="ads" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    <span class="font-medium">Annonces</span>
+                </a>
+                <a href="#" data-tab="reports" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                    <span class="material-symbols-outlined">flag</span>
+                    <span class="font-medium">Signalements</span>
+                </a>
+                <a href="#" data-tab="reviews" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                    <span class="material-symbols-outlined">star</span>
+                    <span class="font-medium">Avis</span>
+                </a>
+                <a href="#" data-tab="settings" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="font-medium">Paramètres</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8">
+            <!-- Dashboard Tab -->
+            <div id="dashboard-tab" class="space-y-6">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900">Dashboard Admin</h1>
+                    <p class="text-gray-600">Statistiques de la plateforme MBOA PLACE</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm">Total Utilisateurs</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-2" data-stat="total-users">-</p>
+                            </div>
+                            <span class="bg-blue-100 p-3 rounded-full">
+                                <span class="material-symbols-outlined text-blue-600">people</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm">Total Annonces</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-2" data-stat="total-ads">-</p>
+                            </div>
+                            <span class="bg-green-100 p-3 rounded-full">
+                                <span class="material-symbols-outlined text-green-600">inventory_2</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm">Revenus (XAF)</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-2" data-stat="revenue">-</p>
+                            </div>
+                            <span class="bg-yellow-100 p-3 rounded-full">
+                                <span class="material-symbols-outlined text-yellow-600">trending_up</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm">Signalements</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-2" data-stat="reports">-</p>
+                            </div>
+                            <span class="bg-red-100 p-3 rounded-full">
+                                <span class="material-symbols-outlined text-red-600">warning</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Chart -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h2 class="text-xl font-bold text-gray-900 mb-6">Activité cette semaine</h2>
+                    <div class="h-64 bg-gray-50 rounded-lg flex items-center justify-center text-gray-500">
+                        <p>Graphique d'activité (7 derniers jours)</p>
+                    </div>
+                </div>
+
+                <!-- Recent Actions -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-xl font-bold text-gray-900 mb-4">Utilisateurs récents</h2>
+                        <div class="space-y-4" data-list="recent-users">
+                            <p class="text-gray-500">Chargement...</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-xl font-bold text-gray-900 mb-4">Signalements récents</h2>
+                        <div class="space-y-4" data-list="recent-reports">
+                            <p class="text-gray-500">Aucun signalement</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="users-tab" class="hidden space-y-6">
+                <div class="flex justify-between items-center mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900">Gestion des utilisateurs</h1>
+                    <input type="search" placeholder="Rechercher un utilisateur..." class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Utilisateur</th>
+                                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Email</th>
+                                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Annonces</th>
+                                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Statut</th>
+                                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-900">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y" data-list="users">
+                            <tr>
+                                <td colspan="5" class="px-6 py-8 text-center text-gray-500">Chargement...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Ads Tab -->
+            <div id="ads-tab" class="hidden space-y-6">
+                <div class="flex justify-between items-center mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900">Modération des annonces</h1>
+                    <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        <option>Toutes les catégories</option>
+                        <option>Électronique</option>
+                        <option>Vêtements</option>
+                        <option>Immobilier</option>
+                    </select>
+                </div>
+
+                <div class="space-y-4" data-list="ads">
+                    <p class="text-gray-500">Chargement...</p>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports-tab" class="hidden space-y-6">
+                <div class="flex justify-between items-center mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900">Signalements</h1>
+                    <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        <option>Tous les statuts</option>
+                        <option>Ouvert</option>
+                        <option>En cours</option>
+                        <option>Résolu</option>
+                    </select>
+                </div>
+
+                <div class="space-y-4" data-list="reports">
+                    <p class="text-gray-500">Aucun signalement</p>
+                </div>
+            </div>
+
+            <!-- Reviews Tab -->
+            <div id="reviews-tab" class="hidden space-y-6">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900">Modération des avis</h1>
+                </div>
+
+                <div class="space-y-4" data-list="reviews">
+                    <p class="text-gray-500">Chargement...</p>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings-tab" class="hidden space-y-6">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900">Paramètres d'administration</h1>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h2 class="text-xl font-bold text-gray-900 mb-6">Paramètres généraux</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Frais de commission (%)</label>
+                            <input type="number" value="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg" step="0.1">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Limite annonces par utilisateur</label>
+                            <input type="number" value="50" class="w-full px-4 py-3 border border-gray-300 rounded-lg">
+                        </div>
+                        <button class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-green-700">Sauvegarder</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Admin Dashboard Controller -->
+    <script type="module" src="js/admin-dashboard.js"></script>
+</body>
+</html>
